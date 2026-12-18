@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" fill="none">
+  <rect width="400" height="480" fill="#F7F8FA"/>
+  <rect x="24" y="24" width="352" height="432" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <circle cx="200" cy="175" r="64" fill="#142B4A" fill-opacity="0.1"/>
+  <circle cx="200" cy="155" r="32" fill="#142B4A" fill-opacity="0.28"/>
+  <path d="M138 232C138 205 166 192 200 192C234 192 262 205 262 232V240H138V232Z" fill="#142B4A" fill-opacity="0.28"/>
+  <rect x="92" y="286" width="216" height="14" rx="4" fill="#142B4A" fill-opacity="0.15"/>
+  <rect x="128" y="314" width="144" height="10" rx="4" fill="#C5A15A" fill-opacity="0.4"/>
+  <text x="200" y="388" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#64748B">Official Photograph Placeholder</text>
+  <text x="200" y="408" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Upload via Admin Settings</text>
+</svg>
