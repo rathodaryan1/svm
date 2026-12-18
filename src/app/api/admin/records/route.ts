@@ -124,6 +124,12 @@ export async function GET(request: Request) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    if (err instanceof Error && err.message === "PASSWORD_CHANGE_REQUIRED") {
+      return NextResponse.json(
+        { error: "Initial password change is required before accessing admin APIs." },
+        { status: 403 }
+      );
+    }
     if (err instanceof Error && err.message === "FORBIDDEN") {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
@@ -193,6 +199,12 @@ export async function POST(request: Request) {
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (err instanceof Error && err.message === "PASSWORD_CHANGE_REQUIRED") {
+      return NextResponse.json(
+        { error: "Initial password change required." },
+        { status: 403 }
+      );
     }
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
@@ -265,6 +277,12 @@ export async function PATCH(request: Request) {
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (err instanceof Error && err.message === "PASSWORD_CHANGE_REQUIRED") {
+      return NextResponse.json(
+        { error: "Initial password change required." },
+        { status: 403 }
+      );
     }
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
@@ -344,6 +362,12 @@ export async function DELETE(request: Request) {
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (err instanceof Error && err.message === "PASSWORD_CHANGE_REQUIRED") {
+      return NextResponse.json(
+        { error: "Initial password change required." },
+        { status: 403 }
+      );
     }
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }

@@ -70,7 +70,7 @@ export function FileUploadField({
           placeholder="Paste URL or upload file..."
           className="flex-1"
         />
-        <label className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-[#F7F8FA] px-3 h-9 text-xs font-semibold text-[#142B4A] hover:bg-slate-200/70 cursor-pointer shrink-0">
+        <label className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-[#F6F4ED] px-3 h-9 text-xs font-semibold text-[#12372A] hover:bg-slate-200/70 cursor-pointer shrink-0">
           {uploading ? (
             <>
               <Loader2 className="size-3.5 animate-spin" />
@@ -78,7 +78,7 @@ export function FileUploadField({
             </>
           ) : (
             <>
-              <UploadCloud className="size-3.5 text-[#A9853E]" />
+              <UploadCloud className="size-3.5 text-[#C69B5B]" />
               Upload
             </>
           )}

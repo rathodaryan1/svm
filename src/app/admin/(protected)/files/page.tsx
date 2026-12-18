@@ -103,7 +103,7 @@ export default function AdminFilesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#142B4A]">
+          <h1 className="font-heading text-2xl font-bold text-[#12372A]">
             File Management
           </h1>
           <p className="text-sm text-slate-600 mt-0.5">
@@ -123,11 +123,11 @@ export default function AdminFilesPage() {
             <option value="college-documents">PDFs / Docs (college-documents)</option>
           </select>
 
-          <label className="inline-flex items-center gap-1.5 rounded-md bg-[#142B4A] hover:bg-[#1C3B66] text-white px-4 h-9 text-xs font-semibold cursor-pointer">
+          <label className="inline-flex items-center gap-1.5 rounded-md bg-[#12372A] hover:bg-[#0D2920] text-white px-4 h-9 text-xs font-semibold cursor-pointer">
             {uploading ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (
-              <UploadCloud className="size-4 text-[#C5A15A]" />
+              <UploadCloud className="size-4 text-[#C69B5B]" />
             )}
             <span>{uploading ? "Uploading..." : "Upload File"}</span>
             <input
@@ -145,7 +145,7 @@ export default function AdminFilesPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] overflow-hidden shadow-xs">
         {loading ? (
           <div className="p-12 flex items-center justify-center gap-2 text-sm text-slate-500">
             <Loader2 className="size-4 animate-spin" />
@@ -158,7 +158,7 @@ export default function AdminFilesPage() {
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="bg-[#F7F8FA]">
+              <TableRow className="bg-[#F6F4ED]">
                 <TableHead>File</TableHead>
                 <TableHead>Bucket</TableHead>
                 <TableHead>Size</TableHead>
@@ -169,11 +169,11 @@ export default function AdminFilesPage() {
             <TableBody>
               {files.map((f) => (
                 <TableRow key={f.id}>
-                  <TableCell className="flex items-center gap-2 font-medium text-[#142B4A]">
+                  <TableCell className="flex items-center gap-2 font-medium text-[#12372A]">
                     {f.mime_type.startsWith("image/") ? (
-                      <ImageIcon className="size-4 text-[#A9853E]" />
+                      <ImageIcon className="size-4 text-[#C69B5B]" />
                     ) : (
-                      <FileText className="size-4 text-[#A9853E]" />
+                      <FileText className="size-4 text-[#C69B5B]" />
                     )}
                     <a
                       href={f.public_url}
@@ -207,7 +207,7 @@ export default function AdminFilesPage() {
                         }}
                         title="Copy URL"
                       >
-                        <Copy className="size-4 text-[#142B4A]" />
+                        <Copy className="size-4 text-[#12372A]" />
                       </Button>
                       <Button
                         type="button"

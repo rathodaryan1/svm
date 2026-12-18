@@ -172,7 +172,7 @@ export function DashboardOverview() {
       {/* Header & Quick Actions */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#142B4A]">
+          <h1 className="font-heading text-2xl font-bold text-[#12372A]">
             Administrative Dashboard
           </h1>
           <p className="text-sm text-slate-600 mt-0.5">
@@ -184,16 +184,16 @@ export function DashboardOverview() {
           <Button
             asChild
             size="sm"
-            className="bg-[#142B4A] hover:bg-[#1C3B66] text-white"
+            className="bg-[#12372A] hover:bg-[#0D2920] text-white"
           >
             <Link href="/admin/notices">
-              <Plus className="size-4 mr-1 text-[#C5A15A]" />
+              <Plus className="size-4 mr-1 text-[#C69B5B]" />
               Post Notice
             </Link>
           </Button>
           <Button asChild size="sm" variant="outline" className="bg-white">
             <Link href="/admin/events">
-              <Calendar className="size-4 mr-1 text-[#A9853E]" />
+              <Calendar className="size-4 mr-1 text-[#C69B5B]" />
               Add Event
             </Link>
           </Button>
@@ -211,15 +211,15 @@ export function DashboardOverview() {
             <Link
               key={card.label}
               href={card.href}
-              className="bg-white rounded-lg border border-slate-200 p-5 shadow-xs hover:border-[#142B4A]/40 transition-colors"
+              className="bg-white rounded-lg border border-[#DFE4DD] p-5 shadow-xs hover:border-[#12372A]/40 transition-colors"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   {card.label}
                 </span>
-                <Icon className="size-4 text-[#A9853E]" />
+                <Icon className="size-4 text-[#C69B5B]" />
               </div>
-              <p className="font-serif text-3xl font-bold text-[#142B4A] mt-2">
+              <p className="font-heading text-3xl font-bold text-[#12372A] mt-2">
                 {card.value}
               </p>
               <p className="text-xs text-slate-500 mt-1">{card.sub}</p>
@@ -230,10 +230,10 @@ export function DashboardOverview() {
 
       {/* Chart + Quick Links */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white rounded-lg border border-slate-200 p-6 shadow-xs space-y-4">
+        <div className="lg:col-span-7 bg-white rounded-lg border border-[#DFE4DD] p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-lg font-bold text-[#142B4A]">
+              <h2 className="font-heading text-lg font-bold text-[#12372A]">
                 Admission Enquiries by Status
               </h2>
               <p className="text-xs text-slate-500">
@@ -242,7 +242,7 @@ export function DashboardOverview() {
             </div>
             <Link
               href="/admin/admissions"
-              className="text-xs font-semibold text-[#142B4A] hover:text-[#A9853E] inline-flex items-center gap-1"
+              className="text-xs font-semibold text-[#12372A] hover:text-[#C69B5B] inline-flex items-center gap-1"
             >
               Manage Enquiries
               <ArrowRight className="size-3.5" />
@@ -256,44 +256,44 @@ export function DashboardOverview() {
                 <XAxis dataKey="status" tick={{ fontSize: 12, fill: "#202B38" }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#202B38" }} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#142B4A" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" fill="#12372A" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Quick Module Shortcuts */}
-        <div className="lg:col-span-5 bg-white rounded-lg border border-slate-200 p-6 shadow-xs space-y-4">
-          <h2 className="font-serif text-lg font-bold text-[#142B4A]">
+        <div className="lg:col-span-5 bg-white rounded-lg border border-[#DFE4DD] p-6 shadow-xs space-y-4">
+          <h2 className="font-heading text-lg font-bold text-[#12372A]">
             Quick Actions
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <Link
               href="/admin/faculty"
-              className="rounded-md border border-slate-200 bg-[#F7F8FA] p-3.5 hover:border-[#142B4A]/40 transition-colors flex items-center gap-2.5 font-medium text-[#142B4A]"
+              className="rounded-md border border-[#DFE4DD] bg-[#F6F4ED] p-3.5 hover:border-[#12372A]/40 transition-colors flex items-center gap-2.5 font-medium text-[#12372A]"
             >
-              <Users className="size-4 text-[#A9853E]" />
+              <Users className="size-4 text-[#C69B5B]" />
               Faculty Directory
             </Link>
             <Link
               href="/admin/resources"
-              className="rounded-md border border-slate-200 bg-[#F7F8FA] p-3.5 hover:border-[#142B4A]/40 transition-colors flex items-center gap-2.5 font-medium text-[#142B4A]"
+              className="rounded-md border border-[#DFE4DD] bg-[#F6F4ED] p-3.5 hover:border-[#12372A]/40 transition-colors flex items-center gap-2.5 font-medium text-[#12372A]"
             >
-              <FileText className="size-4 text-[#A9853E]" />
+              <FileText className="size-4 text-[#C69B5B]" />
               Student Resources
             </Link>
             <Link
               href="/admin/calendar"
-              className="rounded-md border border-slate-200 bg-[#F7F8FA] p-3.5 hover:border-[#142B4A]/40 transition-colors flex items-center gap-2.5 font-medium text-[#142B4A]"
+              className="rounded-md border border-[#DFE4DD] bg-[#F6F4ED] p-3.5 hover:border-[#12372A]/40 transition-colors flex items-center gap-2.5 font-medium text-[#12372A]"
             >
-              <Calendar className="size-4 text-[#A9853E]" />
+              <Calendar className="size-4 text-[#C69B5B]" />
               Academic Calendar
             </Link>
             <Link
               href="/admin/files"
-              className="rounded-md border border-slate-200 bg-[#F7F8FA] p-3.5 hover:border-[#142B4A]/40 transition-colors flex items-center gap-2.5 font-medium text-[#142B4A]"
+              className="rounded-md border border-[#DFE4DD] bg-[#F6F4ED] p-3.5 hover:border-[#12372A]/40 transition-colors flex items-center gap-2.5 font-medium text-[#12372A]"
             >
-              <BookOpen className="size-4 text-[#A9853E]" />
+              <BookOpen className="size-4 text-[#C69B5B]" />
               File Manager
             </Link>
           </div>
@@ -312,7 +312,7 @@ export function DashboardOverview() {
                     className="flex items-center justify-between text-xs py-1.5 border-b border-slate-100 last:border-0"
                   >
                     <div className="min-w-0">
-                      <p className="font-medium text-[#142B4A] truncate">
+                      <p className="font-medium text-[#12372A] truncate">
                         {enq.student_name}
                       </p>
                       <p className="text-slate-500 truncate">
@@ -331,15 +331,15 @@ export function DashboardOverview() {
       </div>
 
       {/* Recent Activity Logs */}
-      <div className="bg-white rounded-lg border border-slate-200 p-6 shadow-xs space-y-4">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-lg font-bold text-[#142B4A] flex items-center gap-2">
-            <Activity className="size-4 text-[#A9853E]" />
+          <h2 className="font-heading text-lg font-bold text-[#12372A] flex items-center gap-2">
+            <Activity className="size-4 text-[#C69B5B]" />
             Recent Admin Activity
           </h2>
           <Link
             href="/admin/logs"
-            className="text-xs font-semibold text-[#142B4A] hover:text-[#A9853E]"
+            className="text-xs font-semibold text-[#12372A] hover:text-[#C69B5B]"
           >
             View All Logs
           </Link>
@@ -361,7 +361,7 @@ export function DashboardOverview() {
                   <span className="text-[#202B38] truncate">{log.summary}</span>
                 </div>
                 <span className="text-slate-400 shrink-0">
-                  {log.actor_email || "System"} •{" "}
+                  {log.actor_email || "System"} â€¢{" "}
                   {new Date(log.created_at).toLocaleString("en-IN")}
                 </span>
               </div>

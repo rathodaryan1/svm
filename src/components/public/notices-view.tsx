@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Download, FileText, Pin, Search, Calendar } from "lucide-react";
+import { Calendar, Download, FileText, Pin, Search } from "lucide-react";
 import { useLanguage } from "@/components/providers/language-provider";
 import { pickLocalized } from "@/lib/i18n/dictionaries";
 import { NOTICE_CATEGORIES } from "@/config/site";
@@ -37,17 +37,18 @@ export function NoticesView({ notices }: { notices: Notice[] }) {
   }, [notices, search, category]);
 
   return (
-    <div>
+    <div className="bg-[#F6F4ED]">
       <PageHeader
+        eyebrow={t.home.noticesEyebrow}
         title={t.notices.title}
         subtitle={t.notices.subtitle}
         homeLabel={t.nav.home}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-        <div className="flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center">
+        <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
           <div className="relative max-w-md w-full">
-            <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="size-4 text-[#70766F] absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -56,49 +57,63 @@ export function NoticesView({ notices }: { notices: Notice[] }) {
             />
           </div>
 
-          <select
-            aria-label="Filter notices by category"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="h-9 rounded-md border border-slate-300 bg-white px-3 text-sm text-[#202B38]"
-          >
-            <option value="all">{t.common.allCategories}</option>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setCategory("all")}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                category === "all"
+                  ? "bg-[#12372A] text-white"
+                  : "bg-white border border-[#DFE4DD] text-[#252A26] hover:bg-[#E7EDE7]"
+              }`}
+            >
+              {t.common.allCategories}
+            </button>
             {NOTICE_CATEGORIES.map((cat) => (
-              <option key={cat.value} value={cat.value}>
+              <button
+                key={cat.value}
+                type="button"
+                onClick={() => setCategory(cat.value)}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  category === cat.value
+                    ? "bg-[#12372A] text-white"
+                    : "bg-white border border-[#DFE4DD] text-[#252A26] hover:bg-[#E7EDE7]"
+                }`}
+              >
                 {locale === "gu" ? cat.labelGu : cat.labelEn}
-              </option>
+              </button>
             ))}
-          </select>
+          </div>
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-lg border border-slate-200 p-10 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-[#DFE4DD] bg-white p-10 text-center text-sm text-[#70766F]">
             {t.common.noRecords}
           </div>
         ) : (
-          <div className="bg-white rounded-lg border border-slate-200 divide-y divide-slate-200 shadow-xs">
+          <div className="bg-white rounded-xl border border-[#DFE4DD] divide-y divide-[#DFE4DD] shadow-2xs">
             {filtered.map((notice) => (
               <div
                 key={notice.id}
-                className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F7F8FA]/60 transition-colors"
+                className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F6F4ED]/60 transition-colors"
               >
                 <div className="space-y-2 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     {notice.is_pinned && (
-                      <Badge className="bg-[#C5A15A]/20 text-[#8B6A24] border border-[#C5A15A]/40 text-[10px] uppercase">
+                      <Badge className="bg-[#C69B5B]/20 text-[#0D2920] border border-[#C69B5B]/50 text-[10px] uppercase">
                         <Pin className="size-2.5 mr-1" />
                         {t.common.pinned}
                       </Badge>
                     )}
                     <Badge
                       variant="outline"
-                      className="text-[10px] uppercase tracking-wider text-slate-600"
+                      className="text-[10px] uppercase tracking-wider bg-[#E7EDE7] text-[#12372A] border-[#12372A]/15"
                     >
                       {notice.category}
                     </Badge>
                     {notice.published_at && (
-                      <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                        <Calendar className="size-3 text-[#A9853E]" />
+                      <span className="inline-flex items-center gap-1 text-xs text-[#70766F]">
+                        <Calendar className="size-3 text-[#C69B5B]" />
                         {new Date(notice.published_at).toLocaleDateString(
                           "en-IN",
                           {
@@ -114,13 +129,13 @@ export function NoticesView({ notices }: { notices: Notice[] }) {
                   <button
                     type="button"
                     onClick={() => setSelectedNotice(notice)}
-                    className="text-left font-serif text-lg font-bold text-[#142B4A] hover:text-[#1C3B66] hover:underline cursor-pointer"
+                    className="text-left font-heading text-lg font-bold text-[#12372A] hover:underline cursor-pointer"
                   >
                     {pickLocalized(locale, notice.title, notice.title_gu)}
                   </button>
 
                   {notice.summary && (
-                    <p className="text-sm text-slate-600 leading-relaxed">
+                    <p className="text-sm text-[#70766F] leading-relaxed">
                       {pickLocalized(locale, notice.summary, notice.summary_gu)}
                     </p>
                   )}
@@ -130,9 +145,9 @@ export function NoticesView({ notices }: { notices: Notice[] }) {
                   <button
                     type="button"
                     onClick={() => setSelectedNotice(notice)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#142B4A] hover:bg-[#F7F8FA] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#DFE4DD] bg-[#F6F4ED] px-3 py-1.5 text-xs font-semibold text-[#12372A] hover:bg-[#E7EDE7] cursor-pointer"
                   >
-                    <FileText className="size-3.5 text-[#A9853E]" />
+                    <FileText className="size-3.5 text-[#C69B5B]" />
                     {t.common.readMore}
                   </button>
                   {notice.attachment_url && (
@@ -140,9 +155,9 @@ export function NoticesView({ notices }: { notices: Notice[] }) {
                       href={notice.attachment_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md bg-[#142B4A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1C3B66]"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[#12372A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0D2920]"
                     >
-                      <Download className="size-3.5 text-[#C5A15A]" />
+                      <Download className="size-3.5 text-[#C69B5B]" />
                       {t.common.downloadPdf}
                     </a>
                   )}
@@ -162,11 +177,14 @@ export function NoticesView({ notices }: { notices: Notice[] }) {
             <>
               <DialogHeader>
                 <div className="flex items-center gap-2 mb-1">
-                  <Badge variant="outline" className="text-[10px] uppercase">
+                  <Badge
+                    variant="outline"
+                    className="text-[10px] uppercase bg-[#E7EDE7] text-[#12372A]"
+                  >
                     {selectedNotice.category}
                   </Badge>
                   {selectedNotice.published_at && (
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-[#70766F]">
                       {new Date(selectedNotice.published_at).toLocaleDateString(
                         "en-IN",
                         { day: "2-digit", month: "long", year: "numeric" }
@@ -174,7 +192,7 @@ export function NoticesView({ notices }: { notices: Notice[] }) {
                     </span>
                   )}
                 </div>
-                <DialogTitle className="font-serif text-xl text-[#142B4A]">
+                <DialogTitle className="font-heading text-xl text-[#12372A]">
                   {pickLocalized(
                     locale,
                     selectedNotice.title,
@@ -183,9 +201,9 @@ export function NoticesView({ notices }: { notices: Notice[] }) {
                 </DialogTitle>
               </DialogHeader>
 
-              <div className="space-y-4 text-sm text-slate-700 leading-relaxed">
+              <div className="space-y-4 text-sm text-[#252A26] leading-relaxed">
                 {selectedNotice.summary && (
-                  <p className="font-medium text-[#202B38]">
+                  <p className="font-medium text-[#12372A]">
                     {pickLocalized(
                       locale,
                       selectedNotice.summary,
@@ -194,7 +212,7 @@ export function NoticesView({ notices }: { notices: Notice[] }) {
                   </p>
                 )}
                 {selectedNotice.content && (
-                  <div className="whitespace-pre-line border-t border-slate-100 pt-3">
+                  <div className="whitespace-pre-line border-t border-[#DFE4DD] pt-3 text-[#70766F]">
                     {pickLocalized(
                       locale,
                       selectedNotice.content,
@@ -209,9 +227,9 @@ export function NoticesView({ notices }: { notices: Notice[] }) {
                       href={selectedNotice.attachment_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md bg-[#142B4A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1C3B66]"
+                      className="inline-flex items-center gap-2 rounded-md bg-[#12372A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0D2920]"
                     >
-                      <Download className="size-4 text-[#C5A15A]" />
+                      <Download className="size-4 text-[#C69B5B]" />
                       {selectedNotice.attachment_name || t.common.downloadPdf}
                     </a>
                   </div>

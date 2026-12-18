@@ -13,6 +13,7 @@ const SEO_PAGES = [
   { key: "home", label: "Home Page (/)" },
   { key: "about", label: "About Us (/about)" },
   { key: "academics", label: "Academics (/academics)" },
+  { key: "departments", label: "Departments (/departments)" },
   { key: "admissions", label: "Admissions (/admissions)" },
   { key: "faculty", label: "Faculty (/faculty)" },
   { key: "facilities", label: "Facilities (/facilities)" },
@@ -88,7 +89,7 @@ export default function AdminSeoPage() {
     <form onSubmit={handleSave} className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#142B4A]">
+          <h1 className="font-heading text-2xl font-bold text-[#12372A]">
             SEO Management
           </h1>
           <p className="text-sm text-slate-600 mt-0.5">
@@ -98,15 +99,15 @@ export default function AdminSeoPage() {
         <Button
           type="submit"
           disabled={saving}
-          className="bg-[#142B4A] hover:bg-[#1C3B66] text-white shrink-0"
+          className="bg-[#12372A] hover:bg-[#0D2920] text-white shrink-0"
         >
           {saving ? <Loader2 className="size-4 mr-2 animate-spin" /> : <Save className="size-4 mr-2" />}
           Save SEO Settings
         </Button>
       </div>
 
-      <div className="bg-white rounded-lg border border-slate-200 p-6 space-y-4 shadow-xs">
-        <h2 className="font-serif text-lg font-bold text-[#142B4A]">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] p-6 space-y-4 shadow-xs">
+        <h2 className="font-heading text-lg font-bold text-[#12372A]">
           Global Search &amp; Open Graph Defaults
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -153,8 +154,8 @@ export default function AdminSeoPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-lg border border-slate-200 p-6 space-y-4 shadow-xs">
-        <h2 className="font-serif text-lg font-bold text-[#142B4A]">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] p-6 space-y-4 shadow-xs">
+        <h2 className="font-heading text-lg font-bold text-[#12372A]">
           Per-Page SEO Overrides
         </h2>
         <div className="space-y-4">
@@ -163,9 +164,9 @@ export default function AdminSeoPage() {
             return (
               <div
                 key={pg.key}
-                className="rounded-md border border-slate-200 bg-[#F7F8FA] p-4 grid grid-cols-1 md:grid-cols-2 gap-3"
+                className="rounded-md border border-[#DFE4DD] bg-[#F6F4ED] p-4 grid grid-cols-1 md:grid-cols-2 gap-3"
               >
-                <p className="md:col-span-2 text-xs font-semibold uppercase tracking-wider text-[#142B4A]">
+                <p className="md:col-span-2 text-xs font-semibold uppercase tracking-wider text-[#12372A]">
                   {pg.label}
                 </p>
                 <Input

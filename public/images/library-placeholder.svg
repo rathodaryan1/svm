@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#F6F4ED"/>
+  <rect x="28" y="28" width="744" height="464" rx="8" fill="#E7EDE7" stroke="#12372A" stroke-opacity="0.2" stroke-width="1.5"/>
+  <path d="M280 310V170C280 158 290 148 302 148H390V310M520 310V170C520 158 510 148 498 148H410V310M270 310H530" stroke="#12372A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M315 190H365M315 220H365M435 190H485M435 220H485" stroke="#C69B5B" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="400" y="382" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="1.5" fill="#12372A">LIBRARY PHOTOGRAPH PLACEHOLDER</text>
+  <text x="400" y="408" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#70766F">Upload verified library photo via Admin Panel</text>
+</svg>

@@ -366,7 +366,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#142B4A]">
+          <h1 className="font-heading text-2xl font-bold text-[#12372A]">
             {config.title}
           </h1>
           <p className="text-sm text-slate-600 mt-0.5">{config.subtitle}</p>
@@ -375,15 +375,15 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
         <Button
           type="button"
           onClick={openCreate}
-          className="bg-[#142B4A] hover:bg-[#1C3B66] text-white shrink-0"
+          className="bg-[#12372A] hover:bg-[#0D2920] text-white shrink-0"
         >
-          <Plus className="size-4 mr-1.5 text-[#C5A15A]" />
+          <Plus className="size-4 mr-1.5 text-[#C69B5B]" />
           Add {config.singularLabel}
         </Button>
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-lg border border-slate-200 p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="relative flex-1 max-w-sm">
           <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
@@ -426,7 +426,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] overflow-hidden shadow-xs">
         {loading ? (
           <div className="p-12 flex items-center justify-center gap-2 text-sm text-slate-500">
             <Loader2 className="size-4 animate-spin" />
@@ -446,7 +446,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="bg-[#F7F8FA]">
+              <TableRow className="bg-[#F6F4ED]">
                 <TableHead>{config.singularLabel}</TableHead>
                 {config.categoryField && <TableHead>Category</TableHead>}
                 {config.hasStatus && <TableHead>Status</TableHead>}
@@ -457,7 +457,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
             <TableBody>
               {filteredRows.map((row) => (
                 <TableRow key={String(row.id)}>
-                  <TableCell className="font-medium text-[#142B4A] max-w-md truncate">
+                  <TableCell className="font-medium text-[#12372A] max-w-md truncate">
                     {String(row[config.primaryField] || "")}
                   </TableCell>
                   {config.categoryField && (
@@ -485,9 +485,9 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
                   {config.hasFeatured && (
                     <TableCell>
                       {row.is_featured ? (
-                        <Star className="size-4 text-[#C5A15A] fill-[#C5A15A]" />
+                        <Star className="size-4 text-[#C69B5B] fill-[#C69B5B]" />
                       ) : (
-                        <span className="text-xs text-slate-400">—</span>
+                        <span className="text-xs text-slate-400">â€”</span>
                       )}
                     </TableCell>
                   )}
@@ -528,7 +528,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
                         onClick={() => openEdit(row)}
                         title="Edit"
                       >
-                        <Edit className="size-4 text-[#142B4A]" />
+                        <Edit className="size-4 text-[#12372A]" />
                       </Button>
                       <Button
                         type="button"
@@ -552,7 +552,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto bg-white">
           <DialogHeader>
-            <DialogTitle className="font-serif text-xl text-[#142B4A]">
+            <DialogTitle className="font-heading text-xl text-[#12372A]">
               {editingId ? `Edit ${config.singularLabel}` : `New ${config.singularLabel}`}
             </DialogTitle>
           </DialogHeader>
@@ -567,7 +567,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
                   return (
                     <div
                       key={field.name}
-                      className={`${colClass} flex items-center justify-between rounded-md border border-slate-200 px-3 py-2.5`}
+                      className={`${colClass} flex items-center justify-between rounded-md border border-[#DFE4DD] px-3 py-2.5`}
                     >
                       <Label htmlFor={`f-${field.name}`} className="cursor-pointer">
                         {field.label}
@@ -633,7 +633,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
                         className="flex h-9 w-full rounded-md border border-input bg-white px-3 text-sm"
                       >
                         {field.relationTable && (
-                          <option value="">— Select —</option>
+                          <option value="">â€” Select â€”</option>
                         )}
                         {options.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -718,7 +718,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
               )}
 
               {config.hasFeatured && (
-                <div className="sm:col-span-1 flex items-center justify-between rounded-md border border-slate-200 px-3 py-2.5 self-end">
+                <div className="sm:col-span-1 flex items-center justify-between rounded-md border border-[#DFE4DD] px-3 py-2.5 self-end">
                   <Label htmlFor="f-featured" className="cursor-pointer">
                     Featured on Homepage
                   </Label>
@@ -744,7 +744,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
               <Button
                 type="submit"
                 disabled={saving}
-                className="bg-[#142B4A] hover:bg-[#1C3B66] text-white"
+                className="bg-[#12372A] hover:bg-[#0D2920] text-white"
               >
                 {saving && <Loader2 className="size-4 mr-1.5 animate-spin" />}
                 {editingId ? "Save Changes" : `Create ${config.singularLabel}`}
@@ -763,8 +763,8 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
           {previewRow && (
             <>
               <DialogHeader>
-                <DialogTitle className="font-serif text-lg text-[#142B4A]">
-                  Content Preview — {String(previewRow[config.primaryField] || "")}
+                <DialogTitle className="font-heading text-lg text-[#12372A]">
+                  Content Preview â€” {String(previewRow[config.primaryField] || "")}
                 </DialogTitle>
               </DialogHeader>
               <div className="space-y-2 text-xs sm:text-sm">
@@ -784,7 +784,7 @@ export function CrudModule({ config }: { config: CrudModuleConfig }) {
                       <span className="text-[#202B38] break-words">
                         {typeof value === "object" && value !== null
                           ? JSON.stringify(value)
-                          : String(value ?? "—")}
+                          : String(value ?? "â€”")}
                       </span>
                     </div>
                   ))}

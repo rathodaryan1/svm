@@ -209,7 +209,7 @@ export default function AdminAdmissionsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#142B4A]">
+          <h1 className="font-heading text-2xl font-bold text-[#12372A]">
             Admission Enquiries
           </h1>
           <p className="text-sm text-slate-600 mt-0.5">
@@ -222,12 +222,12 @@ export default function AdminAdmissionsPage() {
           onClick={exportCsv}
           className="bg-white shrink-0"
         >
-          <Download className="size-4 mr-1.5 text-[#A9853E]" />
+          <Download className="size-4 mr-1.5 text-[#C69B5B]" />
           Export CSV
         </Button>
       </div>
 
-      <div className="bg-white rounded-lg border border-slate-200 p-4 flex flex-col sm:flex-row gap-3 justify-between">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] p-4 flex flex-col sm:flex-row gap-3 justify-between">
         <div className="relative flex-1 max-w-sm">
           <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
@@ -250,7 +250,7 @@ export default function AdminAdmissionsPage() {
         </select>
       </div>
 
-      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] overflow-hidden shadow-xs">
         {loading ? (
           <div className="p-12 flex items-center justify-center gap-2 text-sm text-slate-500">
             <Loader2 className="size-4 animate-spin" />
@@ -263,7 +263,7 @@ export default function AdminAdmissionsPage() {
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="bg-[#F7F8FA]">
+              <TableRow className="bg-[#F6F4ED]">
                 <TableHead>Reference</TableHead>
                 <TableHead>Student</TableHead>
                 <TableHead>Programme</TableHead>
@@ -279,7 +279,7 @@ export default function AdminAdmissionsPage() {
                     {row.reference_number}
                   </TableCell>
                   <TableCell>
-                    <p className="font-medium text-[#142B4A]">{row.student_name}</p>
+                    <p className="font-medium text-[#12372A]">{row.student_name}</p>
                     <p className="text-xs text-slate-500">{row.email}</p>
                   </TableCell>
                   <TableCell className="text-xs text-slate-700 max-w-xs truncate">
@@ -299,7 +299,7 @@ export default function AdminAdmissionsPage() {
                         size="icon-sm"
                         onClick={() => openDetails(row)}
                       >
-                        <Eye className="size-4 text-[#142B4A]" />
+                        <Eye className="size-4 text-[#12372A]" />
                       </Button>
                       <Button
                         type="button"
@@ -323,15 +323,15 @@ export default function AdminAdmissionsPage() {
           {active && (
             <>
               <DialogHeader>
-                <DialogTitle className="font-serif text-lg text-[#142B4A]">
+                <DialogTitle className="font-heading text-lg text-[#12372A]">
                   Enquiry {active.reference_number}
                 </DialogTitle>
               </DialogHeader>
               <div className="space-y-4 text-sm">
-                <div className="grid grid-cols-2 gap-3 rounded-md bg-[#F7F8FA] p-4 text-xs">
+                <div className="grid grid-cols-2 gap-3 rounded-md bg-[#F6F4ED] p-4 text-xs">
                   <div>
                     <span className="text-slate-500 block">Student</span>
-                    <strong className="text-[#142B4A]">{active.student_name}</strong>
+                    <strong className="text-[#12372A]">{active.student_name}</strong>
                   </div>
                   <div>
                     <span className="text-slate-500 block">Phone</span>
@@ -397,7 +397,7 @@ export default function AdminAdmissionsPage() {
                   <Button
                     onClick={saveUpdate}
                     disabled={saving}
-                    className="bg-[#142B4A] hover:bg-[#1C3B66] text-white"
+                    className="bg-[#12372A] hover:bg-[#0D2920] text-white"
                   >
                     {saving && <Loader2 className="size-4 mr-1.5 animate-spin" />}
                     Update Status

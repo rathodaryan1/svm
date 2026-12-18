@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
     { path: "/about", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/academics", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/departments", priority: 0.85, changeFrequency: "monthly" as const },
     { path: "/admissions", priority: 0.95, changeFrequency: "weekly" as const },
     { path: "/faculty", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/facilities", priority: 0.8, changeFrequency: "monthly" as const },

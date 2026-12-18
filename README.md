@@ -90,7 +90,8 @@ In your **Supabase Dashboard → SQL Editor**, execute the scripts in exact orde
 1. `supabase/migrations/001_initial_schema.sql`
 2. `supabase/migrations/002_rls_policies.sql`
 3. `supabase/migrations/003_storage_setup.sql`
-4. `supabase/seed.sql` (populates roles, default settings, and clearly labelled sample records)
+4. `supabase/migrations/004_initial_admin_security.sql`
+5. `supabase/seed.sql` (populates roles, default settings, and clearly labelled sample records)
 
 ### 4. Storage Setup Verification
 
@@ -101,28 +102,22 @@ Running `003_storage_setup.sql` creates two public-read / admin-write buckets:
 
 Confirm both buckets appear under **Supabase Dashboard → Storage** with RLS policies enabled.
 
-### 5. Create the Initial Super Administrator (Secure Setup)
+### 5. Provision the Initial Super Administrator (Secure Server-Side Script)
 
-No hardcoded administrator accounts are created by the codebase. To bootstrap your first `super_admin`:
+No hardcoded administrator credentials are embedded in frontend or client code.
 
-1. Go to **Supabase Dashboard → Authentication → Users → Add user** and create the official admin email + strong password (`Auto Confirm User` enabled).
-2. Copy the new user's `UID` from the Users table.
-3. Run the following SQL in **SQL Editor**:
-
-```sql
-INSERT INTO public.profiles (id, role_id, full_name, email, designation, is_active)
-SELECT
-  'PASTE-AUTH-USER-UUID-HERE'::uuid,
-  r.id,
-  'College Administrator',
-  'admin@your-domain.edu.in',
-  'Principal / System Administrator',
-  TRUE
-FROM public.roles r
-WHERE r.name = 'super_admin';
-```
-
-4. Sign in at `/admin/login`. Once logged in, you can provision additional accounts (`admin`, `editor`, `admissions_officer`, `faculty_coordinator`) directly under `/admin/users`.
+1. Add your server-only setup variables to `.env.local`:
+   ```env
+   INITIAL_ADMIN_EMAIL=admin@svccapalitana.edu.in
+   INITIAL_ADMIN_PASSWORD=your-temporary-password
+   INITIAL_ADMIN_NAME=Super Administrator
+   ```
+2. Run the idempotent setup script:
+   ```bash
+   npm run setup:admin
+   ```
+3. Sign in at `http://localhost:3000/admin/login`. On first login, `/admin/dashboard` automatically requires you to set a new strong password (minimum 12 characters with uppercase, lowercase, number, and symbol) at `/admin/change-password` before granting dashboard access.
+4. Once logged in and password-changed, remove `INITIAL_ADMIN_PASSWORD` from `.env.local`. Additional accounts (`admin`, `editor`, `admissions_officer`, `faculty_coordinator`) can be provisioned under `/admin/users`.
 
 ### 6. Start the Development Server
 

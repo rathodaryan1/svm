@@ -5,55 +5,53 @@
 
 ---
 
-## 1. Automated Static Checks & Build Verification
+## 1. Automated Static Checks & Production Build
 
 | Check | Command | Result |
 | --- | --- | --- |
 | TypeScript Type Check | `npx tsc --noEmit` | **Passed** (0 errors) |
 | ESLint (Next.js + React 19 rules) | `npm run lint` | **Passed** (0 errors, 0 warnings) |
-| Production Build (Turbopack + Cache Components) | `npm run build` | **Passed** (39/39 static & dynamic routes generated cleanly) |
+| Production Build (Turbopack + Cache Components) | `npm run build` | **Passed** (40/40 static & dynamic routes generated cleanly) |
 
 ---
 
-## 2. Live Production Server Route & Security Checks (`next start -p 3099`)
+## 2. Live Production Server Route & Security Checks (`next start -p 3102`)
 
-Tested against the compiled production build:
+Verified against the compiled production server:
 
-- **Public Routes (HTTP 200 Verified):**
-  - `/` (Home)
-  - `/about` (About Us)
-  - `/academics` (Academics & Programmes)
-  - `/admissions` (Admissions & Online Enquiry)
-  - `/faculty` (Faculty Directory)
-  - `/facilities` (Campus Facilities)
-  - `/student-corner` (Student Corner & Academic Calendar)
-  - `/notices` (Notices & Circulars)
-  - `/events` (Campus Events)
-  - `/gallery` (Photo Gallery + Lightbox)
-  - `/contact` (Contact Us + Map + Form)
+- **Public & SEO Routes (HTTP 200 Verified):**
+  - `/` (`home_has_college=True`, `home_has_starter=False`)
+  - `/about`
+  - `/academics`
+  - `/departments`
+  - `/admissions`
+  - `/faculty`
+  - `/facilities`
+  - `/student-corner`
+  - `/notices`
+  - `/events`
+  - `/gallery`
+  - `/contact`
   - `/robots.txt`
   - `/sitemap.xml`
   - `/admin/login`
 - **Admin Route Protection:**
-  - Unauthenticated requests to `/admin/dashboard` are redirected (`307` via `src/proxy.ts`) to `/admin/login`.
-- **API Authorization & Input Validation:**
-  - Unauthenticated `GET /api/admin/records?table=notices` returns `401 Unauthorized`.
-  - Invalid payload `POST /api/admissions` returns `400 Bad Request` via Zod validation.
+  - `GET /admin/dashboard` returns `307` redirecting to `/admin/login?setup=required` when Supabase env vars are unconfigured (or `/admin/login?next=/admin/dashboard` when configured without an active session).
+- **API Authorization & Validation:**
+  - Unauthenticated `GET /api/admin/records?table=notices` returns `401`.
+  - Invalid `POST /api/admissions` payload `{}` returns `400`.
 
 ---
 
-## 3. Architecture, Security & Content Integrity Audit
+## 3. Architecture, Design & Integrity Verification
 
-- **Row Level Security (RLS):** Enabled on all 17 tables in `supabase/migrations/002_rls_policies.sql`. Public visitors can only `SELECT` published non-expired content and can only `INSERT` into `admissions` (`status = 'new'`) and `contact_messages` (`status = 'unread'`). Visitors cannot read private enquiries or messages.
-- **Role-Based Access Control:** Enforced both in Supabase RLS (`is_admin()`, `has_admin_role()`) and in server-side Next.js API routes (`requireAdminApi()`, `canAccessModule()`).
-- **Service Role Key Isolation:** `SUPABASE_SERVICE_ROLE_KEY` is referenced strictly inside `src/lib/supabase/admin.ts` and `src/lib/supabase/env.ts` for server-side `super_admin` user provisioning (`/api/admin/users`) and is never bundled for the browser.
-- **Spam & Upload Safeguards:** IP rate limiting (`5` requests per `15` minutes) and hidden honeypot fields protect `/api/admissions` and `/api/contact`; `/api/admin/upload` validates MIME types and enforces 5 MB (images) / 10 MB (documents) size limits.
-- **Institutional Integrity:** No UGC, NAAC, university affiliation, AISHE, principal names, faculty credentials, placement stats, or official crests were fabricated; all unverified sample entries are explicitly labelled as `[Sample / To Be Verified]`.
+- **Brand Palette & Typography:** Primary Emerald (`#12372A`), Deep Forest (`#0D2920`), Warm Ivory (`#F6F4ED`), Soft Sage (`#E7EDE7`), Champagne Gold (`#C69B5B`), Charcoal (`#252A26`), and Muted Text (`#70766F`), paired with `Manrope`, `Inter`, `Libre Baskerville`, `Noto Sans Gujarati`, and `Geist Mono`.
+- **Interactive Motion & Accessibility:** Curated React Bits (`BlurText`), Aceternity UI (`Spotlight`, `CardHoverItem`), Magic UI (`NumberTicker`, `ShimmerButton`), and `framer-motion` (`MotionSection`) components implemented with `useReducedMotion()` / `prefers-reduced-motion` support and zero duplicate animation packages.
+- **Image Integrity:** AI-generated campus `.jpg` files were removed and replaced with clean SVG architectural & portrait placeholders (`campus-placeholder.svg`, `library-placeholder.svg`, `lab-placeholder.svg`, `principal-placeholder.svg`, `faculty-placeholder.svg`) replaceable via Admin Settings / Gallery / Faculty.
+- **Preserved Backend & Security:** All 17 Supabase tables, RLS policies, Storage bucket policies, API routes, Zod schemas, IP rate limiting, English/Gujarati switching, SEO metadata, and 16 admin modules remain intact.
 
 ---
 
-## 4. Known Environment-Dependent Scope (Requires Live Supabase Credentials)
+## 4. Remaining Environment-Dependent Scope
 
-Because live Supabase project credentials (`.env.local`) are not provisioned in this workspace:
-- Live end-to-end database inserts/updates/deletes, Supabase Auth sign-in, and Supabase Storage uploads could not be executed against a remote Supabase instance during this QA pass.
-- After adding `.env.local` and running the 3 migration scripts + `seed.sql`, run an interactive smoke test on `/admin/login`, create/publish a notice with a PDF attachment, and submit one test enquiry at `/admissions#enquiry-form`.
+- Live remote Supabase database CRUD, Auth sign-in, and Storage file uploads require `.env.local` credentials and running `supabase/migrations/001_initial_schema.sql`, `002_rls_policies.sql`, `003_storage_setup.sql`, and `seed.sql` on your Supabase project.

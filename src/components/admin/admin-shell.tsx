@@ -85,16 +85,16 @@ export function AdminShell({
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#142B4A] text-slate-100">
+    <div className="flex flex-col h-full bg-[#12372A] text-slate-100">
       <div className="p-5 border-b border-white/10 flex items-center gap-3">
-        <div className="h-9 w-9 rounded bg-white/10 flex items-center justify-center text-[#C5A15A] shrink-0">
+        <div className="h-9 w-9 rounded bg-white/10 flex items-center justify-center text-[#C69B5B] shrink-0">
           <GraduationCap className="size-5" />
         </div>
         <div className="min-w-0">
-          <p className="font-serif text-sm font-bold text-white truncate">
+          <p className="font-heading text-sm font-bold text-white truncate">
             SVCCA Palitana
           </p>
-          <p className="text-[11px] text-[#D6B87A] uppercase tracking-wider">
+          <p className="text-[11px] text-[#C69B5B] uppercase tracking-wider">
             Admin Console
           </p>
         </div>
@@ -112,7 +112,7 @@ export function AdminShell({
               className={cn(
                 "flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium transition-colors",
                 active
-                  ? "bg-[#C5A15A] text-[#142B4A] font-semibold"
+                  ? "bg-[#C69B5B] text-[#12372A] font-semibold"
                   : "text-slate-200 hover:bg-white/10 hover:text-white"
               )}
             >
@@ -123,11 +123,11 @@ export function AdminShell({
         })}
       </nav>
 
-      <div className="p-4 border-t border-white/10 space-y-3 bg-[#0E1F36]">
+      <div className="p-4 border-t border-white/10 space-y-3 bg-[#0D2920]">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-white truncate">{userName}</p>
           <p className="text-[11px] text-slate-400 truncate">{userEmail}</p>
-          <span className="inline-block mt-1 rounded bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#D6B87A]">
+          <span className="inline-block mt-1 rounded bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#C69B5B]">
             {roleName.replace("_", " ")}
           </span>
         </div>
@@ -147,7 +147,7 @@ export function AdminShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] flex">
+    <div className="min-h-screen bg-[#F6F4ED] flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
         {sidebarContent}
@@ -155,7 +155,7 @@ export function AdminShell({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-14 bg-white border-b border-[#DFE4DD] px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
@@ -167,7 +167,7 @@ export function AdminShell({
                 {sidebarContent}
               </SheetContent>
             </Sheet>
-            <span className="text-sm font-semibold text-[#142B4A]">
+            <span className="text-sm font-semibold text-[#12372A]">
               Swami Vivekanand College of Commerce &amp; Arts
             </span>
           </div>

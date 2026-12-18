@@ -13,17 +13,18 @@ export function FacilitiesView({ facilities }: { facilities: Facility[] }) {
   const { locale, t } = useLanguage();
 
   return (
-    <div>
+    <div className="bg-[#F6F4ED]">
       <PageHeader
+        eyebrow={t.home.facilitiesEyebrow}
         title={t.facilities.title}
         subtitle={t.facilities.subtitle}
         homeLabel={t.nav.home}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
-        <Alert className="bg-[#F7F8FA] border-slate-200">
-          <Info className="size-4 text-[#A9853E]" />
-          <AlertDescription className="text-xs sm:text-sm text-slate-700">
+        <Alert className="bg-[#E7EDE7] border-[#DFE4DD] text-[#12372A]">
+          <Info className="size-4 text-[#12372A]" />
+          <AlertDescription className="text-xs sm:text-sm text-[#252A26]">
             {t.facilities.verificationNote}
           </AlertDescription>
         </Alert>
@@ -32,15 +33,15 @@ export function FacilitiesView({ facilities }: { facilities: Facility[] }) {
           {facilities.map((facility, index) => (
             <article
               key={facility.id}
-              className="rounded-lg border border-slate-200 bg-white overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12"
+              className="rounded-xl border border-[#DFE4DD] bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xs"
             >
               <div
-                className={`relative min-h-[240px] lg:col-span-5 bg-[#F7F8FA] ${
+                className={`relative min-h-[260px] lg:col-span-5 bg-[#E7EDE7] ${
                   index % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
                 <Image
-                  src={facility.image_url || "/images/campus-hero.jpg"}
+                  src={facility.image_url || "/images/library-placeholder.svg"}
                   alt={pickLocalized(locale, facility.name, facility.name_gu)}
                   fill
                   className="object-cover"
@@ -49,16 +50,16 @@ export function FacilitiesView({ facilities }: { facilities: Facility[] }) {
               </div>
 
               <div className="p-6 sm:p-8 lg:col-span-7 space-y-4 flex flex-col justify-center">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#A9853E]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#C69B5B]">
                   <Building2 className="size-3.5" />
                   {facility.category}
                 </span>
 
-                <h2 className="font-serif text-2xl font-bold text-[#142B4A]">
+                <h2 className="font-heading text-2xl font-bold text-[#12372A]">
                   {pickLocalized(locale, facility.name, facility.name_gu)}
                 </h2>
 
-                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                <p className="text-sm sm:text-base text-[#70766F] leading-relaxed">
                   {pickLocalized(
                     locale,
                     facility.description || facility.summary,
@@ -68,13 +69,13 @@ export function FacilitiesView({ facilities }: { facilities: Facility[] }) {
 
                 {Array.isArray(facility.highlights) &&
                   facility.highlights.length > 0 && (
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                       {facility.highlights.map((item, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-slate-700"
+                          className="flex items-start gap-2 text-xs sm:text-sm text-[#252A26] bg-[#F6F4ED] rounded-md px-3 py-2 border border-[#DFE4DD]"
                         >
-                          <CheckCircle2 className="size-4 text-[#A9853E] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="size-4 text-[#12372A] shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}

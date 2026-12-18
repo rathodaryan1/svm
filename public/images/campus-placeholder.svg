@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#12372A"/>
+  <rect width="1200" height="720" fill="url(#grid)" opacity="0.22"/>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#E7EDE7" stroke-width="0.75"/>
+    </pattern>
+  </defs>
+  <rect x="72" y="72" width="1056" height="576" rx="8" fill="#0D2920" stroke="#C69B5B" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Architectural Facade Motif -->
+  <path d="M360 470H840M400 470V310M480 470V310M560 470V310M640 470V310M720 470V310M800 470V310M370 310H830L600 220L370 310Z" stroke="#C69B5B" stroke-opacity="0.65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="572" y="395" width="56" height="75" stroke="#E7EDE7" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="600" y="540" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="2" fill="#F6F4ED">CAMPUS PHOTOGRAPH PLACEHOLDER</text>
+  <text x="600" y="570" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#C69B5B">Upload verified college campus photography via Admin Panel → Settings</text>
+</svg>

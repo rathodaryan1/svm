@@ -83,7 +83,7 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-[#142B4A]">
+        <h1 className="font-heading text-2xl font-bold text-[#12372A]">
           Website Settings &amp; Institutional Profile
         </h1>
         <p className="text-sm text-slate-600 mt-0.5">
@@ -92,7 +92,7 @@ export default function AdminSettingsPage() {
       </div>
 
       <Tabs defaultValue="general" className="space-y-6">
-        <TabsList className="flex flex-wrap h-auto bg-white border border-slate-200 p-1">
+        <TabsList className="flex flex-wrap h-auto bg-white border border-[#DFE4DD] p-1">
           <TabsTrigger value="general">General &amp; Branding</TabsTrigger>
           <TabsTrigger value="about">About &amp; Principal</TabsTrigger>
           <TabsTrigger value="contact">Contact &amp; Maps</TabsTrigger>
@@ -103,7 +103,7 @@ export default function AdminSettingsPage() {
         {settings && (
           <form onSubmit={handleSaveSettings}>
             <TabsContent value="general">
-              <div className="bg-white rounded-lg border border-slate-200 p-6 space-y-5 shadow-xs">
+              <div className="bg-white rounded-lg border border-[#DFE4DD] p-6 space-y-5 shadow-xs">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label>College Name (English)</Label>
@@ -169,9 +169,9 @@ export default function AdminSettingsPage() {
                   />
                 </div>
 
-                <div className="rounded-md border border-slate-200 bg-[#F7F8FA] p-4 space-y-4">
+                <div className="rounded-md border border-[#DFE4DD] bg-[#F6F4ED] p-4 space-y-4">
                   <div className="flex items-center justify-between">
-                    <Label className="font-semibold text-[#142B4A]">
+                    <Label className="font-semibold text-[#12372A]">
                       Top Announcement Bar Active
                     </Label>
                     <Switch
@@ -203,7 +203,7 @@ export default function AdminSettingsPage() {
                   <Button
                     type="submit"
                     disabled={saving}
-                    className="bg-[#142B4A] hover:bg-[#1C3B66] text-white"
+                    className="bg-[#12372A] hover:bg-[#0D2920] text-white"
                   >
                     {saving ? <Loader2 className="size-4 mr-2 animate-spin" /> : <Save className="size-4 mr-2" />}
                     Save General Settings
@@ -213,7 +213,7 @@ export default function AdminSettingsPage() {
             </TabsContent>
 
             <TabsContent value="about">
-              <div className="bg-white rounded-lg border border-slate-200 p-6 space-y-5 shadow-xs">
+              <div className="bg-white rounded-lg border border-[#DFE4DD] p-6 space-y-5 shadow-xs">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label>Principal Name (English)</Label>
@@ -309,7 +309,7 @@ export default function AdminSettingsPage() {
                   <Button
                     type="submit"
                     disabled={saving}
-                    className="bg-[#142B4A] hover:bg-[#1C3B66] text-white"
+                    className="bg-[#12372A] hover:bg-[#0D2920] text-white"
                   >
                     <Save className="size-4 mr-2" />
                     Save About &amp; Leadership
@@ -319,7 +319,7 @@ export default function AdminSettingsPage() {
             </TabsContent>
 
             <TabsContent value="contact">
-              <div className="bg-white rounded-lg border border-slate-200 p-6 space-y-5 shadow-xs">
+              <div className="bg-white rounded-lg border border-[#DFE4DD] p-6 space-y-5 shadow-xs">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label>Official Address (English)</Label>
@@ -382,7 +382,7 @@ export default function AdminSettingsPage() {
                   <Button
                     type="submit"
                     disabled={saving}
-                    className="bg-[#142B4A] hover:bg-[#1C3B66] text-white"
+                    className="bg-[#12372A] hover:bg-[#0D2920] text-white"
                   >
                     <Save className="size-4 mr-2" />
                     Save Contact Settings

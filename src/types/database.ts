@@ -27,6 +27,8 @@ export interface Profile {
   avatar_url: string | null;
   designation: string | null;
   is_active: boolean;
+  must_change_password: boolean;
+  password_changed_at: string | null;
   last_login_at: string | null;
   created_at: string;
   updated_at: string;

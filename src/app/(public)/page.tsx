@@ -3,15 +3,16 @@ import type { Metadata } from "next";
 import {
   getCachedTimestamp,
   getPublishedCourses,
+  getPublishedDepartments,
   getPublishedEvents,
   getPublishedFacilities,
+  getPublishedFaculty,
   getPublishedGallery,
   getPublishedNotices,
   getWebsiteSettings,
 } from "@/lib/data/public-data";
-import { HomeView } from "@/components/homepage/home-view";
-
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { HomeView } from "@/components/homepage/home-view";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(
@@ -23,21 +24,34 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [settings, courses, notices, events, facilities, gallery, referenceNowMs] =
-    await Promise.all([
-      getWebsiteSettings(),
-      getPublishedCourses(),
-      getPublishedNotices(),
-      getPublishedEvents(),
-      getPublishedFacilities(),
-      getPublishedGallery(),
-      getCachedTimestamp(),
-    ]);
+  const [
+    settings,
+    departments,
+    courses,
+    faculty,
+    notices,
+    events,
+    facilities,
+    gallery,
+    referenceNowMs,
+  ] = await Promise.all([
+    getWebsiteSettings(),
+    getPublishedDepartments(),
+    getPublishedCourses(),
+    getPublishedFaculty(),
+    getPublishedNotices(),
+    getPublishedEvents(),
+    getPublishedFacilities(),
+    getPublishedGallery(),
+    getCachedTimestamp(),
+  ]);
 
   return (
     <HomeView
       settings={settings}
+      departments={departments}
       courses={courses}
+      faculty={faculty}
       notices={notices}
       events={events}
       facilities={facilities}

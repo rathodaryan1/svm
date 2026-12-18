@@ -160,7 +160,7 @@ export default function AdminUsersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#142B4A]">
+          <h1 className="font-heading text-2xl font-bold text-[#12372A]">
             User &amp; Role Management
           </h1>
           <p className="text-sm text-slate-600 mt-0.5">
@@ -170,14 +170,14 @@ export default function AdminUsersPage() {
 
         <Button
           onClick={() => setDialogOpen(true)}
-          className="bg-[#142B4A] hover:bg-[#1C3B66] text-white shrink-0"
+          className="bg-[#12372A] hover:bg-[#0D2920] text-white shrink-0"
         >
-          <Plus className="size-4 mr-1.5 text-[#C5A15A]" />
+          <Plus className="size-4 mr-1.5 text-[#C69B5B]" />
           Provision Admin User
         </Button>
       </div>
 
-      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] overflow-hidden shadow-xs">
         {loading ? (
           <div className="p-12 flex items-center justify-center gap-2 text-sm text-slate-500">
             <Loader2 className="size-4 animate-spin" />
@@ -190,7 +190,7 @@ export default function AdminUsersPage() {
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="bg-[#F7F8FA]">
+              <TableRow className="bg-[#F6F4ED]">
                 <TableHead>Name &amp; Email</TableHead>
                 <TableHead>Designation</TableHead>
                 <TableHead>Role</TableHead>
@@ -201,11 +201,11 @@ export default function AdminUsersPage() {
               {profiles.map((p) => (
                 <TableRow key={p.id}>
                   <TableCell>
-                    <p className="font-medium text-[#142B4A]">{p.full_name}</p>
+                    <p className="font-medium text-[#12372A]">{p.full_name}</p>
                     <p className="text-xs text-slate-500">{p.email}</p>
                   </TableCell>
                   <TableCell className="text-xs text-slate-600">
-                    {p.designation || "—"}
+                    {p.designation || "â€”"}
                   </TableCell>
                   <TableCell>
                     <select
@@ -244,8 +244,8 @@ export default function AdminUsersPage() {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="sm:max-w-md bg-white">
           <DialogHeader>
-            <DialogTitle className="font-serif text-lg text-[#142B4A] flex items-center gap-2">
-              <Shield className="size-4 text-[#A9853E]" />
+            <DialogTitle className="font-heading text-lg text-[#12372A] flex items-center gap-2">
+              <Shield className="size-4 text-[#C69B5B]" />
               Provision Administrator Account
             </DialogTitle>
           </DialogHeader>
@@ -312,7 +312,7 @@ export default function AdminUsersPage() {
               <Button
                 type="submit"
                 disabled={saving}
-                className="bg-[#142B4A] hover:bg-[#1C3B66] text-white"
+                className="bg-[#12372A] hover:bg-[#0D2920] text-white"
               >
                 {saving && <Loader2 className="size-4 mr-1.5 animate-spin" />}
                 Create Account

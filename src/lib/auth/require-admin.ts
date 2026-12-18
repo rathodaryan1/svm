@@ -78,6 +78,10 @@ export async function requireAdminPage(
     redirect("/admin/login?error=unauthorized");
   }
 
+  if (session.profile.must_change_password) {
+    redirect("/admin/change-password");
+  }
+
   if (allowedRoles && !allowedRoles.includes(session.roleName)) {
     redirect("/admin/dashboard?error=forbidden");
   }
@@ -86,11 +90,18 @@ export async function requireAdminPage(
 }
 
 export async function requireAdminApi(
-  allowedRoles?: RoleName[]
+  allowedRoles?: RoleName[],
+  options?: { allowPendingPasswordChange?: boolean }
 ): Promise<AdminSession> {
   const session = await getAdminSession();
   if (!session) {
     throw new Error("UNAUTHORIZED");
+  }
+  if (
+    !options?.allowPendingPasswordChange &&
+    session.profile.must_change_password
+  ) {
+    throw new Error("PASSWORD_CHANGE_REQUIRED");
   }
   if (allowedRoles && !allowedRoles.includes(session.roleName)) {
     throw new Error("FORBIDDEN");

@@ -2,13 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
-  MapPin,
-  Phone,
-  Mail,
   Clock,
   ExternalLink,
   GraduationCap,
+  Mail,
+  MapPin,
+  Phone,
 } from "lucide-react";
 import { useLanguage } from "@/components/providers/language-provider";
 import { pickLocalized } from "@/lib/i18n/dictionaries";
@@ -45,26 +46,36 @@ export function SiteFooter({ settings, socialLinks }: SiteFooterProps) {
   const tagline = pickLocalized(locale, settings.tagline, settings.tagline_gu);
 
   return (
-    <footer className="bg-[#142B4A] text-slate-200 mt-auto border-t-4 border-[#C5A15A]">
+    <footer className="bg-[#0D2920] text-[#E7EDE7] mt-auto border-t-2 border-[#C69B5B]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Institutional Identity */}
           <div className="space-y-4">
             <div className="flex items-start gap-3">
-              <div className="h-10 w-10 rounded bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-                <GraduationCap className="size-5 text-[#C5A15A]" />
+              <div className="relative h-10 w-10 rounded-md bg-[#12372A] border border-[#C69B5B]/40 flex items-center justify-center shrink-0 overflow-hidden">
+                {settings.logo_url ? (
+                  <Image
+                    src={settings.logo_url}
+                    alt={collegeName}
+                    fill
+                    className="object-contain p-1"
+                    sizes="40px"
+                  />
+                ) : (
+                  <GraduationCap className="size-5 text-[#C69B5B]" />
+                )}
               </div>
               <div>
-                <h2 className="font-serif text-base font-bold text-white leading-snug">
+                <h2 className="font-heading text-base font-bold text-[#F6F4ED] leading-snug">
                   {collegeName}
                 </h2>
-                <p className="text-xs uppercase tracking-wider text-[#D6B87A] mt-0.5">
+                <p className="text-[11px] uppercase tracking-wider text-[#C69B5B] mt-0.5">
                   {locationText}
                 </p>
               </div>
             </div>
             {tagline && (
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-[#E7EDE7]/80 leading-relaxed">
                 {tagline}
               </p>
             )}
@@ -76,10 +87,10 @@ export function SiteFooter({ settings, socialLinks }: SiteFooterProps) {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded border border-white/20 bg-white/5 px-2.5 py-1 text-xs text-slate-200 hover:border-[#C5A15A] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 rounded-sm border border-[#E7EDE7]/20 bg-[#12372A] px-2.5 py-1 text-xs text-[#F6F4ED] hover:border-[#C69B5B] hover:text-[#C69B5B] transition-colors"
                   >
                     <span>{link.platform}</span>
-                    <ExternalLink className="size-3 text-[#C5A15A]" />
+                    <ExternalLink className="size-3 text-[#C69B5B]" />
                   </a>
                 ))}
               </div>
@@ -88,10 +99,10 @@ export function SiteFooter({ settings, socialLinks }: SiteFooterProps) {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#D6B87A] mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#C69B5B] mb-4">
               {t.footer.quickLinks}
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2.5 text-sm text-[#E7EDE7]/85">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
                   {t.nav.about}
@@ -127,13 +138,18 @@ export function SiteFooter({ settings, socialLinks }: SiteFooterProps) {
 
           {/* Academics & Student Services */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#D6B87A] mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#C69B5B] mb-4">
               {t.footer.academicsLinks}
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2.5 text-sm text-[#E7EDE7]/85">
               <li>
                 <Link href="/academics" className="hover:text-white transition-colors">
                   {t.nav.academics}
+                </Link>
+              </li>
+              <li>
+                <Link href="/departments" className="hover:text-white transition-colors">
+                  {t.nav.departments}
                 </Link>
               </li>
               <li>
@@ -152,11 +168,6 @@ export function SiteFooter({ settings, socialLinks }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/admissions#enquiry-form" className="hover:text-white transition-colors">
-                  {t.nav.admissionEnquiry}
-                </Link>
-              </li>
-              <li>
                 <Link href="/admin/login" className="hover:text-white transition-colors">
                   {t.nav.adminPortal}
                 </Link>
@@ -166,32 +177,45 @@ export function SiteFooter({ settings, socialLinks }: SiteFooterProps) {
 
           {/* Official Contact */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#D6B87A] mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#C69B5B] mb-4">
               {t.footer.contactInfo}
             </h3>
-            <ul className="space-y-3 text-sm text-slate-300">
+            <ul className="space-y-3 text-sm text-[#E7EDE7]/85">
               {address && (
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="size-4 text-[#C5A15A] shrink-0 mt-0.5" />
+                  <MapPin className="size-4 text-[#C69B5B] shrink-0 mt-0.5" />
                   <span>{address}</span>
                 </li>
               )}
               {settings.phone && (
                 <li className="flex items-center gap-2.5">
-                  <Phone className="size-4 text-[#C5A15A] shrink-0" />
+                  <Phone className="size-4 text-[#C69B5B] shrink-0" />
                   <span>{settings.phone}</span>
                 </li>
               )}
               {settings.email && (
                 <li className="flex items-center gap-2.5">
-                  <Mail className="size-4 text-[#C5A15A] shrink-0" />
+                  <Mail className="size-4 text-[#C69B5B] shrink-0" />
                   <span className="break-all">{settings.email}</span>
                 </li>
               )}
               {hours && (
                 <li className="flex items-start gap-2.5">
-                  <Clock className="size-4 text-[#C5A15A] shrink-0 mt-0.5" />
+                  <Clock className="size-4 text-[#C69B5B] shrink-0 mt-0.5" />
                   <span>{hours}</span>
+                </li>
+              )}
+              {settings.google_maps_link && (
+                <li className="pt-1">
+                  <a
+                    href={settings.google_maps_link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C69B5B] hover:underline"
+                  >
+                    <span>View Campus Map</span>
+                    <ExternalLink className="size-3" />
+                  </a>
                 </li>
               )}
             </ul>
@@ -199,14 +223,20 @@ export function SiteFooter({ settings, socialLinks }: SiteFooterProps) {
         </div>
       </div>
 
-      {/* Bottom Copyright Bar */}
-      <div className="border-t border-white/10 bg-[#0E1F36]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      {/* Bottom Legal & Copyright Strip */}
+      <div className="border-t border-[#E7EDE7]/10 bg-[#091D16]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#E7EDE7]/65">
           <p>
-            © {settings.current_academic_year?.slice(0, 4) || "2026"} {collegeName}, {locationText}.{" "}
-            {t.footer.rightsReserved}
+            © {settings.current_academic_year?.slice(0, 4) || "2026"}{" "}
+            {collegeName}, {locationText}. {t.footer.rightsReserved}
           </p>
-          <p>{t.footer.disclaimer}</p>
+          <div className="flex items-center gap-4">
+            <Link href="/sitemap.xml" className="hover:text-[#F6F4ED]">
+              Sitemap
+            </Link>
+            <span>•</span>
+            <span>{t.footer.disclaimer}</span>
+          </div>
         </div>
       </div>
     </footer>

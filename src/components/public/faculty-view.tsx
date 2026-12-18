@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
-import { Mail, Search, GraduationCap, Briefcase } from "lucide-react";
+import { Briefcase, GraduationCap, Mail, Search } from "lucide-react";
 import { useLanguage } from "@/components/providers/language-provider";
 import { pickLocalized } from "@/lib/i18n/dictionaries";
 import { PageHeader } from "@/components/layout/page-header";
@@ -43,18 +43,18 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
   }, [faculty, search, selectedDept]);
 
   return (
-    <div>
+    <div className="bg-[#F6F4ED]">
       <PageHeader
+        eyebrow={t.home.facultyEyebrow}
         title={t.faculty.title}
         subtitle={t.faculty.subtitle}
         homeLabel={t.nav.home}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-        {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center">
           <div className="relative max-w-sm w-full">
-            <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="size-4 text-[#70766F] absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -63,24 +63,37 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
             />
           </div>
 
-          <select
-            aria-label="Filter by Department"
-            value={selectedDept}
-            onChange={(e) => setSelectedDept(e.target.value)}
-            className="h-9 rounded-md border border-slate-300 bg-white px-3 text-sm text-[#202B38]"
-          >
-            <option value="all">{t.faculty.allDepartments}</option>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedDept("all")}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                selectedDept === "all"
+                  ? "bg-[#12372A] text-white"
+                  : "bg-white border border-[#DFE4DD] text-[#252A26] hover:bg-[#E7EDE7]"
+              }`}
+            >
+              {t.faculty.allDepartments}
+            </button>
             {departments.map((d) => (
-              <option key={d.id} value={d.id}>
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => setSelectedDept(d.id)}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  selectedDept === d.id
+                    ? "bg-[#12372A] text-white"
+                    : "bg-white border border-[#DFE4DD] text-[#252A26] hover:bg-[#E7EDE7]"
+                }`}
+              >
                 {pickLocalized(locale, d.name, d.name_gu)}
-              </option>
+              </button>
             ))}
-          </select>
+          </div>
         </div>
 
-        {/* Faculty Grid */}
         {filtered.length === 0 ? (
-          <div className="rounded-lg border border-slate-200 p-10 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-[#DFE4DD] bg-white p-10 text-center text-sm text-[#70766F]">
             {t.common.noRecords}
           </div>
         ) : (
@@ -90,9 +103,9 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
                 key={member.id}
                 type="button"
                 onClick={() => setActiveMember(member)}
-                className="text-left rounded-lg border border-slate-200 bg-white overflow-hidden shadow-xs hover:border-[#142B4A]/50 transition-colors flex flex-col cursor-pointer"
+                className="text-left rounded-xl border border-[#DFE4DD] bg-white overflow-hidden hover:border-[#12372A]/45 transition-colors flex flex-col cursor-pointer"
               >
-                <div className="relative h-60 w-full bg-[#F7F8FA] border-b border-slate-100">
+                <div className="relative h-60 w-full bg-[#E7EDE7] border-b border-[#DFE4DD]">
                   <Image
                     src={member.photo_url || "/images/faculty-placeholder.svg"}
                     alt={pickLocalized(
@@ -109,7 +122,7 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
                   {member.department && (
                     <Badge
                       variant="secondary"
-                      className="text-[10px] uppercase tracking-wider bg-[#F7F8FA] text-[#A9853E] border border-[#C5A15A]/30"
+                      className="text-[10px] uppercase tracking-wider bg-[#E7EDE7] text-[#12372A]"
                     >
                       {pickLocalized(
                         locale,
@@ -118,14 +131,14 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
                       )}
                     </Badge>
                   )}
-                  <h2 className="font-serif text-lg font-bold text-[#142B4A]">
+                  <h2 className="font-heading text-lg font-bold text-[#12372A]">
                     {pickLocalized(
                       locale,
                       member.full_name,
                       member.full_name_gu
                     )}
                   </h2>
-                  <p className="text-sm font-medium text-slate-700">
+                  <p className="text-sm font-medium text-[#252A26]/85">
                     {pickLocalized(
                       locale,
                       member.designation,
@@ -133,8 +146,8 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
                     )}
                   </p>
                   {member.qualification && (
-                    <p className="text-xs text-slate-500 flex items-center gap-1.5 pt-1">
-                      <GraduationCap className="size-3.5 text-[#A9853E]" />
+                    <p className="text-xs text-[#70766F] flex items-center gap-1.5 pt-1">
+                      <GraduationCap className="size-3.5 text-[#C69B5B]" />
                       {member.qualification}
                     </p>
                   )}
@@ -145,7 +158,6 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
         )}
       </div>
 
-      {/* Faculty Profile Modal */}
       <Dialog
         open={Boolean(activeMember)}
         onOpenChange={(open) => !open && setActiveMember(null)}
@@ -154,7 +166,7 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
           {activeMember && (
             <>
               <DialogHeader>
-                <DialogTitle className="font-serif text-xl text-[#142B4A]">
+                <DialogTitle className="font-heading text-xl text-[#12372A]">
                   {pickLocalized(
                     locale,
                     activeMember.full_name,
@@ -164,7 +176,7 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
               </DialogHeader>
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
-                  <div className="relative h-24 w-24 rounded-md overflow-hidden border border-slate-200 bg-[#F7F8FA] shrink-0">
+                  <div className="relative h-24 w-24 rounded-md overflow-hidden border border-[#DFE4DD] bg-[#E7EDE7] shrink-0">
                     <Image
                       src={
                         activeMember.photo_url ||
@@ -177,7 +189,7 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
                     />
                   </div>
                   <div className="space-y-1 text-sm">
-                    <p className="font-semibold text-[#142B4A]">
+                    <p className="font-semibold text-[#12372A]">
                       {pickLocalized(
                         locale,
                         activeMember.designation,
@@ -185,7 +197,7 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
                       )}
                     </p>
                     {activeMember.department && (
-                      <p className="text-xs text-[#A9853E] font-medium">
+                      <p className="text-xs text-[#C69B5B] font-semibold">
                         {pickLocalized(
                           locale,
                           activeMember.department.name,
@@ -194,20 +206,20 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
                       </p>
                     )}
                     {activeMember.qualification && (
-                      <p className="text-xs text-slate-600 pt-1">
+                      <p className="text-xs text-[#70766F] pt-1">
                         <strong>{t.faculty.qualification}:</strong>{" "}
                         {activeMember.qualification}
                       </p>
                     )}
                     {activeMember.specialization && (
-                      <p className="text-xs text-slate-600">
+                      <p className="text-xs text-[#70766F]">
                         <strong>{t.faculty.specialization}:</strong>{" "}
                         {activeMember.specialization}
                       </p>
                     )}
                     {activeMember.experience_years !== null && (
-                      <p className="text-xs text-slate-600 flex items-center gap-1">
-                        <Briefcase className="size-3 text-[#A9853E]" />
+                      <p className="text-xs text-[#70766F] flex items-center gap-1">
+                        <Briefcase className="size-3 text-[#C69B5B]" />
                         <strong>{t.faculty.experience}:</strong>{" "}
                         {activeMember.experience_years} yrs
                       </p>
@@ -216,14 +228,14 @@ export function FacultyView({ faculty, departments }: FacultyViewProps) {
                 </div>
 
                 {activeMember.bio && (
-                  <p className="text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">
+                  <p className="text-sm text-[#252A26]/85 leading-relaxed border-t border-[#DFE4DD] pt-3">
                     {pickLocalized(locale, activeMember.bio, activeMember.bio_gu)}
                   </p>
                 )}
 
                 {activeMember.email && (
-                  <div className="flex items-center gap-2 text-xs text-slate-600 bg-[#F7F8FA] rounded px-3 py-2">
-                    <Mail className="size-3.5 text-[#A9853E]" />
+                  <div className="flex items-center gap-2 text-xs text-[#12372A] bg-[#F6F4ED] rounded px-3 py-2">
+                    <Mail className="size-3.5 text-[#C69B5B]" />
                     <span>{activeMember.email}</span>
                   </div>
                 )}

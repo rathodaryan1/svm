@@ -7,6 +7,7 @@ interface PageHeaderProps {
   subtitle?: string;
   breadcrumbLabel?: string;
   homeLabel?: string;
+  eyebrow?: string;
 }
 
 export function PageHeader({
@@ -14,26 +15,42 @@ export function PageHeader({
   subtitle,
   breadcrumbLabel,
   homeLabel = "Home",
+  eyebrow,
 }: PageHeaderProps) {
   return (
-    <section className="bg-[#142B4A] text-white border-b-4 border-[#C5A15A]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <section className="relative bg-[#12372A] text-[#F6F4ED] border-b-2 border-[#C69B5B] overflow-hidden">
+      <div
+        className="absolute inset-0 opacity-10 pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #E7EDE7 1px, transparent 1px), linear-gradient(to bottom, #E7EDE7 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
+        }}
+        aria-hidden="true"
+      />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs font-medium text-slate-300 mb-4"
+          className="flex items-center gap-1.5 text-xs font-medium text-[#E7EDE7]/75 mb-4"
         >
-          <Link href="/" className="hover:text-white transition-colors">
+          <Link href="/" className="hover:text-[#F6F4ED] transition-colors">
             {homeLabel}
           </Link>
-          <ChevronRight className="size-3.5 text-[#C5A15A]" />
-          <span className="text-[#D6B87A]">{breadcrumbLabel || title}</span>
+          <ChevronRight className="size-3.5 text-[#C69B5B]" />
+          <span className="text-[#C69B5B]">{breadcrumbLabel || title}</span>
         </nav>
 
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        {eyebrow && (
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C69B5B] mb-2">
+            {eyebrow}
+          </p>
+        )}
+
+        <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#F6F4ED] leading-tight">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-3 max-w-3xl text-sm sm:text-base text-slate-200 leading-relaxed">
+          <p className="mt-3 max-w-3xl text-sm sm:text-base text-[#E7EDE7]/85 leading-relaxed">
             {subtitle}
           </p>
         )}

@@ -48,7 +48,7 @@ export default function AdminLogsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-[#142B4A]">
+        <h1 className="font-heading text-2xl font-bold text-[#12372A]">
           Activity Logs
         </h1>
         <p className="text-sm text-slate-600 mt-0.5">
@@ -56,7 +56,7 @@ export default function AdminLogsPage() {
         </p>
       </div>
 
-      <div className="bg-white rounded-lg border border-slate-200 p-4">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] p-4">
         <div className="relative max-w-sm">
           <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
@@ -68,7 +68,7 @@ export default function AdminLogsPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] overflow-hidden shadow-xs">
         {loading ? (
           <div className="p-12 flex items-center justify-center gap-2 text-sm text-slate-500">
             <Loader2 className="size-4 animate-spin" />
@@ -81,7 +81,7 @@ export default function AdminLogsPage() {
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="bg-[#F7F8FA]">
+              <TableRow className="bg-[#F6F4ED]">
                 <TableHead>Action</TableHead>
                 <TableHead>Module</TableHead>
                 <TableHead>Summary</TableHead>
@@ -100,7 +100,7 @@ export default function AdminLogsPage() {
                   <TableCell className="font-mono text-xs text-slate-600">
                     {log.entity_type}
                   </TableCell>
-                  <TableCell className="text-sm text-[#142B4A]">
+                  <TableCell className="text-sm text-[#12372A]">
                     {log.summary}
                   </TableCell>
                   <TableCell className="text-xs text-slate-600">

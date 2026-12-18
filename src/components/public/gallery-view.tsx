@@ -43,22 +43,22 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
     lightboxIndex !== null ? filtered[lightboxIndex] ?? null : null;
 
   return (
-    <div>
+    <div className="bg-[#F6F4ED]">
       <PageHeader
+        eyebrow={t.home.galleryEyebrow}
         title={t.gallery.title}
         subtitle={t.gallery.subtitle}
         homeLabel={t.nav.home}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-        {/* Category Filter Tabs */}
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant={category === "all" ? "default" : "outline"}
             size="sm"
             onClick={() => setCategory("all")}
             className={
-              category === "all" ? "bg-[#142B4A] text-white" : "bg-white"
+              category === "all" ? "bg-[#12372A] text-white" : "bg-white"
             }
           >
             {t.common.allCategories}
@@ -70,7 +70,7 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
               size="sm"
               onClick={() => setCategory(cat.value)}
               className={
-                category === cat.value ? "bg-[#142B4A] text-white" : "bg-white"
+                category === cat.value ? "bg-[#12372A] text-white" : "bg-white"
               }
             >
               {locale === "gu" ? cat.labelGu : cat.labelEn}
@@ -78,9 +78,8 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
           ))}
         </div>
 
-        {/* Responsive Grid */}
         {filtered.length === 0 ? (
-          <div className="rounded-lg border border-slate-200 p-10 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-[#DFE4DD] bg-white p-10 text-center text-sm text-[#70766F]">
             {t.common.noRecords}
           </div>
         ) : (
@@ -90,9 +89,9 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
                 key={item.id}
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
-                className="group text-left rounded-lg border border-slate-200 bg-white overflow-hidden shadow-xs hover:border-[#142B4A]/45 transition-colors cursor-pointer"
+                className="group text-left rounded-xl border border-[#DFE4DD] bg-white overflow-hidden hover:border-[#12372A]/45 transition-colors cursor-pointer"
               >
-                <div className="relative aspect-[4/3] bg-[#F7F8FA] overflow-hidden">
+                <div className="relative aspect-[4/3] bg-[#E7EDE7] overflow-hidden">
                   <Image
                     src={item.image_url}
                     alt={pickLocalized(locale, item.title, item.title_gu)}
@@ -100,19 +99,19 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-[#142B4A]/0 group-hover:bg-[#142B4A]/35 transition-colors flex items-center justify-center">
+                  <div className="absolute inset-0 bg-[#12372A]/0 group-hover:bg-[#12372A]/35 transition-colors flex items-center justify-center">
                     <ZoomIn className="size-7 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                 </div>
                 <div className="p-4 space-y-1">
-                  <span className="text-[10px] font-semibold uppercase tracking-widest text-[#A9853E]">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#C69B5B]">
                     {item.category}
                   </span>
-                  <h2 className="font-serif text-base font-bold text-[#142B4A] line-clamp-1">
+                  <h2 className="font-heading text-base font-bold text-[#12372A] line-clamp-1">
                     {pickLocalized(locale, item.title, item.title_gu)}
                   </h2>
                   {item.caption && (
-                    <p className="text-xs text-slate-600 line-clamp-2">
+                    <p className="text-xs text-[#70766F] line-clamp-2">
                       {pickLocalized(locale, item.caption, item.caption_gu)}
                     </p>
                   )}
@@ -123,7 +122,6 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
         )}
       </div>
 
-      {/* Lightbox Modal */}
       {activeItem && (
         <div
           role="dialog"
@@ -133,7 +131,7 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-[#0E1F36] rounded-lg overflow-hidden border border-white/15"
+            className="relative max-w-4xl w-full bg-[#0D2920] rounded-xl overflow-hidden border border-[#C69B5B]/35"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -155,13 +153,13 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
               />
             </div>
 
-            <div className="p-4 sm:p-5 flex items-center justify-between gap-4 text-white">
+            <div className="p-4 sm:p-5 flex items-center justify-between gap-4 text-[#F6F4ED]">
               <div className="min-w-0">
-                <p className="font-serif text-base font-bold truncate">
+                <p className="font-heading text-base font-bold truncate">
                   {pickLocalized(locale, activeItem.title, activeItem.title_gu)}
                 </p>
                 {activeItem.caption && (
-                  <p className="text-xs text-slate-300 mt-0.5">
+                  <p className="text-xs text-[#E7EDE7]/80 mt-0.5">
                     {pickLocalized(
                       locale,
                       activeItem.caption,
@@ -189,7 +187,7 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
                   >
                     <ChevronLeft className="size-4" />
                   </Button>
-                  <span className="text-xs font-mono text-slate-300">
+                  <span className="text-xs font-mono text-[#E7EDE7]">
                     {(lightboxIndex ?? 0) + 1} / {filtered.length}
                   </span>
                   <Button

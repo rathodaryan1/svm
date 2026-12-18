@@ -2,12 +2,12 @@
 
 import React, { useMemo, useState } from "react";
 import {
+  BookOpen,
   Calendar,
   Download,
   ExternalLink,
   FileText,
   Search,
-  BookOpen,
 } from "lucide-react";
 import { useLanguage } from "@/components/providers/language-provider";
 import { pickLocalized } from "@/lib/i18n/dictionaries";
@@ -47,52 +47,66 @@ export function StudentCornerView({
   }, [resources, search, category]);
 
   return (
-    <div>
+    <div className="bg-[#F6F4ED]">
       <PageHeader
+        eyebrow={t.nav.campusLife}
         title={t.studentCorner.title}
         subtitle={t.studentCorner.subtitle}
         homeLabel={t.nav.home}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
-        {/* Downloads, Syllabus, Timetables, Forms, Results */}
         <section className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h2 className="font-serif text-2xl font-bold text-[#142B4A]">
+              <h2 className="font-heading text-2xl font-bold text-[#12372A]">
                 {t.studentCorner.resourcesHeading}
               </h2>
-              <div className="h-0.5 w-12 bg-[#C5A15A] mt-2" />
+              <div className="h-0.5 w-12 bg-[#C69B5B] mt-2" />
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3">
-              <div className="relative w-full sm:w-64">
-                <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <Input
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder={t.common.searchPlaceholder}
-                  className="pl-9 bg-white"
-                />
-              </div>
-              <select
-                aria-label="Filter by Resource Category"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="h-9 rounded-md border border-slate-300 bg-white px-3 text-sm text-[#202B38]"
-              >
-                <option value="all">{t.common.allCategories}</option>
-                {RESOURCE_CATEGORIES.map((cat) => (
-                  <option key={cat.value} value={cat.value}>
-                    {locale === "gu" ? cat.labelGu : cat.labelEn}
-                  </option>
-                ))}
-              </select>
+            <div className="relative w-full sm:w-64">
+              <Search className="size-4 text-[#70766F] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={t.common.searchPlaceholder}
+                className="pl-9 bg-white"
+              />
             </div>
           </div>
 
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setCategory("all")}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                category === "all"
+                  ? "bg-[#12372A] text-white"
+                  : "bg-white border border-[#DFE4DD] text-[#252A26] hover:bg-[#E7EDE7]"
+              }`}
+            >
+              {t.common.allCategories}
+            </button>
+            {RESOURCE_CATEGORIES.map((cat) => (
+              <button
+                key={cat.value}
+                type="button"
+                onClick={() => setCategory(cat.value)}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  category === cat.value
+                    ? "bg-[#12372A] text-white"
+                    : "bg-white border border-[#DFE4DD] text-[#252A26] hover:bg-[#E7EDE7]"
+                }`}
+              >
+                {locale === "gu" ? cat.labelGu : cat.labelEn}
+              </button>
+            ))}
+          </div>
+
           {filteredResources.length === 0 ? (
-            <div className="rounded-lg border border-slate-200 p-8 text-center text-sm text-slate-500">
+            <div className="rounded-xl border border-[#DFE4DD] bg-white p-8 text-center text-sm text-[#70766F]">
               {t.common.noRecords}
             </div>
           ) : (
@@ -100,32 +114,32 @@ export function StudentCornerView({
               {filteredResources.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-lg border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4"
+                  className="rounded-xl border border-[#DFE4DD] bg-white p-5 flex flex-col justify-between gap-4 hover:border-[#12372A]/40 transition-colors"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <Badge
                         variant="secondary"
-                        className="text-[10px] uppercase tracking-wider bg-[#142B4A]/8 text-[#142B4A]"
+                        className="text-[10px] uppercase tracking-wider bg-[#E7EDE7] text-[#12372A]"
                       >
                         {item.category.replace("_", " ")}
                       </Badge>
                       {item.academic_year && (
-                        <span className="font-mono text-xs text-slate-500">
+                        <span className="font-mono text-xs text-[#70766F]">
                           {item.academic_year}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="font-serif text-base font-bold text-[#142B4A] flex items-start gap-2">
-                      <BookOpen className="size-4 text-[#A9853E] shrink-0 mt-1" />
+                    <h3 className="font-heading text-base font-bold text-[#12372A] flex items-start gap-2">
+                      <BookOpen className="size-4 text-[#C69B5B] shrink-0 mt-1" />
                       <span>
                         {pickLocalized(locale, item.title, item.title_gu)}
                       </span>
                     </h3>
 
                     {item.description && (
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#70766F] leading-relaxed">
                         {pickLocalized(
                           locale,
                           item.description,
@@ -135,8 +149,8 @@ export function StudentCornerView({
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="text-slate-500">
+                  <div className="pt-3 border-t border-[#DFE4DD] flex items-center justify-between text-xs">
+                    <span className="text-[#70766F]">
                       {item.semester || "General"}
                     </span>
                     {item.file_url ? (
@@ -144,7 +158,7 @@ export function StudentCornerView({
                         href={item.file_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-semibold text-[#142B4A] hover:text-[#A9853E]"
+                        className="inline-flex items-center gap-1.5 font-semibold text-[#12372A] hover:text-[#C69B5B]"
                       >
                         <Download className="size-3.5" />
                         {t.common.downloadPdf}
@@ -154,13 +168,13 @@ export function StudentCornerView({
                         href={item.external_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-semibold text-[#142B4A] hover:text-[#A9853E]"
+                        className="inline-flex items-center gap-1.5 font-semibold text-[#12372A] hover:text-[#C69B5B]"
                       >
                         <ExternalLink className="size-3.5" />
                         {t.common.openLink}
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-slate-400">
+                      <span className="inline-flex items-center gap-1 text-[#70766F]/70">
                         <FileText className="size-3.5" />
                         Pending Upload
                       </span>
@@ -175,37 +189,37 @@ export function StudentCornerView({
         {/* Academic Calendar */}
         <section className="space-y-6">
           <div>
-            <h2 className="font-serif text-2xl font-bold text-[#142B4A] flex items-center gap-2.5">
-              <Calendar className="size-5 text-[#A9853E]" />
+            <h2 className="font-heading text-2xl font-bold text-[#12372A] flex items-center gap-2.5">
+              <Calendar className="size-5 text-[#C69B5B]" />
               {t.studentCorner.calendarHeading}
             </h2>
-            <div className="h-0.5 w-12 bg-[#C5A15A] mt-2" />
+            <div className="h-0.5 w-12 bg-[#C69B5B] mt-2" />
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
-            <div className="divide-y divide-slate-100">
+          <div className="rounded-xl border border-[#DFE4DD] bg-white overflow-hidden">
+            <div className="divide-y divide-[#DFE4DD]">
               {calendar.map((entry) => (
                 <div
                   key={entry.id}
-                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F6F4ED]/60 transition-colors"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <Badge
                         variant="outline"
-                        className="text-[10px] uppercase tracking-wider"
+                        className="text-[10px] uppercase tracking-wider bg-[#E7EDE7] text-[#12372A] border-[#12372A]/15"
                       >
                         {entry.event_type}
                       </Badge>
-                      <span className="text-xs font-mono text-slate-500">
+                      <span className="text-xs font-mono text-[#70766F]">
                         {entry.academic_year}
                       </span>
                     </div>
-                    <h3 className="font-semibold text-sm sm:text-base text-[#142B4A]">
+                    <h3 className="font-semibold text-sm sm:text-base text-[#12372A]">
                       {pickLocalized(locale, entry.title, entry.title_gu)}
                     </h3>
                     {entry.description && (
-                      <p className="text-xs sm:text-sm text-slate-600">
+                      <p className="text-xs sm:text-sm text-[#70766F]">
                         {pickLocalized(
                           locale,
                           entry.description,
@@ -215,7 +229,7 @@ export function StudentCornerView({
                     )}
                   </div>
 
-                  <div className="shrink-0 rounded-md bg-[#F7F8FA] border border-slate-200 px-3 py-2 text-xs font-mono font-semibold text-[#142B4A]">
+                  <div className="shrink-0 rounded-md bg-[#12372A] text-[#F6F4ED] px-3.5 py-2 text-xs font-mono font-semibold">
                     {entry.start_date}
                     {entry.end_date && entry.end_date !== entry.start_date
                       ? ` → ${entry.end_date}`

@@ -28,8 +28,9 @@ export function ContactView({ settings, socialLinks }: ContactViewProps) {
   );
 
   return (
-    <div>
+    <div className="bg-[#F6F4ED]">
       <PageHeader
+        eyebrow={t.footer.contactInfo}
         title={t.contact.title}
         subtitle={t.contact.subtitle}
         homeLabel={t.nav.home}
@@ -37,30 +38,29 @@ export function ContactView({ settings, socialLinks }: ContactViewProps) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Contact Information */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="rounded-lg border border-slate-200 bg-[#F7F8FA] p-6 space-y-5">
+            <div className="rounded-xl border border-[#C69B5B]/35 bg-[#12372A] text-[#F6F4ED] p-6 sm:p-7 space-y-5">
               <div className="flex items-start gap-3">
-                <MapPin className="size-5 text-[#A9853E] shrink-0 mt-0.5" />
+                <MapPin className="size-5 text-[#C69B5B] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#C69B5B]">
                     {t.contact.addressLabel}
                   </h2>
-                  <p className="text-sm font-medium text-[#142B4A] mt-1 leading-relaxed">
+                  <p className="text-sm font-medium text-white mt-1 leading-relaxed">
                     {address}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="size-5 text-[#A9853E] shrink-0 mt-0.5" />
+                <Phone className="size-5 text-[#C69B5B] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#C69B5B]">
                     {t.contact.phoneLabel}
                   </h2>
-                  <p className="text-sm text-[#142B4A] mt-1">{settings.phone}</p>
+                  <p className="text-sm text-white mt-1">{settings.phone}</p>
                   {settings.secondary_phone && (
-                    <p className="text-xs text-slate-600 mt-0.5">
+                    <p className="text-xs text-[#E7EDE7]/80 mt-0.5">
                       {settings.secondary_phone}
                     </p>
                   )}
@@ -68,16 +68,16 @@ export function ContactView({ settings, socialLinks }: ContactViewProps) {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="size-5 text-[#A9853E] shrink-0 mt-0.5" />
+                <Mail className="size-5 text-[#C69B5B] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#C69B5B]">
                     {t.contact.emailLabel}
                   </h2>
-                  <p className="text-sm text-[#142B4A] mt-1 break-all">
+                  <p className="text-sm text-white mt-1 break-all">
                     {settings.email}
                   </p>
                   {settings.admissions_email && (
-                    <p className="text-xs text-slate-600 mt-0.5 break-all">
+                    <p className="text-xs text-[#E7EDE7]/80 mt-0.5 break-all">
                       Admissions: {settings.admissions_email}
                     </p>
                   )}
@@ -85,18 +85,18 @@ export function ContactView({ settings, socialLinks }: ContactViewProps) {
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="size-5 text-[#A9853E] shrink-0 mt-0.5" />
+                <Clock className="size-5 text-[#C69B5B] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#C69B5B]">
                     {t.contact.hoursLabel}
                   </h2>
-                  <p className="text-sm text-[#142B4A] mt-1">{hours}</p>
+                  <p className="text-sm text-white mt-1">{hours}</p>
                 </div>
               </div>
 
               {socialLinks.length > 0 && (
-                <div className="pt-3 border-t border-slate-200 space-y-2">
-                  <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <div className="pt-4 border-t border-[#E7EDE7]/15 space-y-2">
+                  <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#C69B5B]">
                     {t.contact.socialLabel}
                   </h2>
                   <div className="flex flex-wrap gap-2">
@@ -106,10 +106,10 @@ export function ContactView({ settings, socialLinks }: ContactViewProps) {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#142B4A] hover:border-[#142B4A]"
+                        className="inline-flex items-center gap-1.5 rounded border border-[#E7EDE7]/20 bg-[#0D2920] px-3 py-1.5 text-xs font-medium text-[#F6F4ED] hover:border-[#C69B5B]"
                       >
                         <span>{link.platform}</span>
-                        <ExternalLink className="size-3 text-[#A9853E]" />
+                        <ExternalLink className="size-3 text-[#C69B5B]" />
                       </a>
                     ))}
                   </div>
@@ -118,23 +118,21 @@ export function ContactView({ settings, socialLinks }: ContactViewProps) {
             </div>
           </div>
 
-          {/* Contact Message Form */}
-          <div className="lg:col-span-7 rounded-lg border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+          <div className="lg:col-span-7 rounded-xl border border-[#DFE4DD] bg-white p-6 sm:p-8 shadow-2xs space-y-5">
             <div>
-              <h2 className="font-serif text-2xl font-bold text-[#142B4A]">
+              <h2 className="font-heading text-2xl font-bold text-[#12372A]">
                 {t.contact.formHeading}
               </h2>
-              <p className="text-sm text-slate-600 mt-1">{t.contact.formSub}</p>
+              <p className="text-sm text-[#70766F] mt-1">{t.contact.formSub}</p>
             </div>
             <ContactForm />
           </div>
         </div>
 
-        {/* Google Maps Embed */}
         {settings.google_maps_embed_url && (
           <section className="space-y-4">
             <div className="flex items-center justify-between gap-4">
-              <h2 className="font-serif text-xl font-bold text-[#142B4A]">
+              <h2 className="font-heading text-xl font-bold text-[#12372A]">
                 {t.contact.mapHeading}
               </h2>
               {settings.google_maps_link && (
@@ -142,14 +140,14 @@ export function ContactView({ settings, socialLinks }: ContactViewProps) {
                   href={settings.google_maps_link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#142B4A] hover:text-[#A9853E]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#12372A] hover:text-[#C69B5B]"
                 >
                   Open in Google Maps
                   <ExternalLink className="size-3.5" />
                 </a>
               )}
             </div>
-            <div className="rounded-lg border border-slate-200 overflow-hidden bg-[#F7F8FA] h-80 sm:h-96">
+            <div className="rounded-xl border border-[#DFE4DD] overflow-hidden bg-[#E7EDE7] h-80 sm:h-96">
               <iframe
                 title="Swami Vivekanand College Palitana Location"
                 src={settings.google_maps_embed_url}

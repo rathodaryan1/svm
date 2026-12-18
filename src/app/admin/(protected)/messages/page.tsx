@@ -146,7 +146,7 @@ export default function AdminMessagesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-[#142B4A]">
+        <h1 className="font-heading text-2xl font-bold text-[#12372A]">
           Contact Messages
         </h1>
         <p className="text-sm text-slate-600 mt-0.5">
@@ -154,7 +154,7 @@ export default function AdminMessagesPage() {
         </p>
       </div>
 
-      <div className="bg-white rounded-lg border border-slate-200 p-4 flex flex-col sm:flex-row gap-3 justify-between">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] p-4 flex flex-col sm:flex-row gap-3 justify-between">
         <div className="relative flex-1 max-w-sm">
           <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
@@ -177,7 +177,7 @@ export default function AdminMessagesPage() {
         </select>
       </div>
 
-      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-lg border border-[#DFE4DD] overflow-hidden shadow-xs">
         {loading ? (
           <div className="p-12 flex items-center justify-center gap-2 text-sm text-slate-500">
             <Loader2 className="size-4 animate-spin" />
@@ -190,7 +190,7 @@ export default function AdminMessagesPage() {
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="bg-[#F7F8FA]">
+              <TableRow className="bg-[#F6F4ED]">
                 <TableHead>Sender</TableHead>
                 <TableHead>Subject</TableHead>
                 <TableHead>Status</TableHead>
@@ -202,7 +202,7 @@ export default function AdminMessagesPage() {
               {filtered.map((row) => (
                 <TableRow key={row.id}>
                   <TableCell>
-                    <p className="font-medium text-[#142B4A]">{row.full_name}</p>
+                    <p className="font-medium text-[#12372A]">{row.full_name}</p>
                     <p className="text-xs text-slate-500">{row.email}</p>
                   </TableCell>
                   <TableCell className="text-sm max-w-xs truncate">
@@ -224,7 +224,7 @@ export default function AdminMessagesPage() {
                         size="icon-sm"
                         onClick={() => openMsg(row)}
                       >
-                        <Eye className="size-4 text-[#142B4A]" />
+                        <Eye className="size-4 text-[#12372A]" />
                       </Button>
                       <Button
                         type="button"
@@ -248,12 +248,12 @@ export default function AdminMessagesPage() {
           {active && (
             <>
               <DialogHeader>
-                <DialogTitle className="font-serif text-lg text-[#142B4A]">
+                <DialogTitle className="font-heading text-lg text-[#12372A]">
                   {active.subject}
                 </DialogTitle>
               </DialogHeader>
               <div className="space-y-4 text-sm">
-                <div className="rounded-md bg-[#F7F8FA] p-4 space-y-2 text-xs">
+                <div className="rounded-md bg-[#F6F4ED] p-4 space-y-2 text-xs">
                   <p>
                     <strong>From:</strong> {active.full_name} ({active.email})
                   </p>
@@ -262,7 +262,7 @@ export default function AdminMessagesPage() {
                       <strong>Phone:</strong> {active.phone}
                     </p>
                   )}
-                  <p className="text-sm text-[#202B38] pt-2 border-t border-slate-200 whitespace-pre-line">
+                  <p className="text-sm text-[#202B38] pt-2 border-t border-[#DFE4DD] whitespace-pre-line">
                     {active.message}
                   </p>
                 </div>
@@ -301,7 +301,7 @@ export default function AdminMessagesPage() {
                   <Button
                     onClick={saveUpdate}
                     disabled={saving}
-                    className="bg-[#142B4A] hover:bg-[#1C3B66] text-white"
+                    className="bg-[#12372A] hover:bg-[#0D2920] text-white"
                   >
                     Save Status
                   </Button>

@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
 import {
   Geist_Mono,
+  Inter,
   Libre_Baskerville,
+  Manrope,
   Noto_Sans_Gujarati,
-  Plus_Jakarta_Sans,
 } from "next/font/google";
 import { Toaster } from "sonner";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { SITE_URL } from "@/config/site";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -19,6 +26,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 const libreBaskerville = Libre_Baskerville({
   variable: "--font-libre-baskerville",
   weight: ["400", "700"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -59,14 +67,14 @@ export const metadata: Metadata = {
     title: "Swami Vivekanand College of Commerce and Arts, Palitana",
     description:
       "Official institutional website for Swami Vivekanand College of Commerce and Arts, Palitana, Gujarat, India.",
-    images: [{ url: "/images/campus-hero.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/images/campus-placeholder.svg", width: 1200, height: 720 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Swami Vivekanand College of Commerce and Arts, Palitana",
     description:
       "Official website of Swami Vivekanand College of Commerce and Arts, Palitana, Gujarat, India.",
-    images: ["/images/campus-hero.jpg"],
+    images: ["/images/campus-placeholder.svg"],
   },
   alternates: {
     canonical: "/",
@@ -85,9 +93,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${libreBaskerville.variable} ${notoGujarati.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${inter.variable} ${libreBaskerville.variable} ${notoGujarati.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#202B38]">
+      <body className="min-h-full flex flex-col bg-[#F6F4ED] text-[#252A26]">
         <LanguageProvider>
           {children}
           <Toaster position="top-right" richColors closeButton />

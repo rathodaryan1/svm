@@ -32,7 +32,7 @@ export const FALLBACK_SETTINGS: WebsiteSettings = {
     "An established higher education institution in Palitana dedicated to Commerce and Arts education. [Sample overview — update verified institutional copy via Admin Panel]",
   hero_subtitle_gu:
     "પાલીતાણામાં વાણિજ્ય અને વિનયન શિક્ષણ માટે સમર્પિત શૈક્ષણિક સંસ્થા. [નમૂનારૂપ વિગત — એડમિન પેનલથી અપડેટ કરો]",
-  hero_image_url: "/images/campus-hero.jpg",
+  hero_image_url: "/images/campus-placeholder.svg",
   announcement_text:
     "Sample Announcement: Admission enquiry window is open for the upcoming academic session. Please verify official schedule with the college office.",
   announcement_text_gu:
@@ -104,7 +104,7 @@ export const FALLBACK_SETTINGS: WebsiteSettings = {
     "Official website of Swami Vivekanand College of Commerce and Arts, Palitana, Gujarat, India.",
   seo_keywords:
     "Swami Vivekanand College Palitana, Commerce College Palitana, Arts College Palitana, Gujarat",
-  og_image_url: "/images/campus-hero.jpg",
+  og_image_url: "/images/campus-placeholder.svg",
   page_seo: {},
   created_at: nowIso,
   updated_at: nowIso,
@@ -278,7 +278,7 @@ export const FALLBACK_FACILITIES: Facility[] = [
       "Placeholder description for the college library. Update verified seating capacity, reference journals, and borrowing rules in the Admin Panel.",
     description_gu:
       "કોલેજ પુસ્તકાલયની નમૂનારૂપ માહિતી. એડમિન પેનલથી સત્તાવાર વિગતો અપડેટ કરો.",
-    image_url: "/images/facility-library.jpg",
+    image_url: "/images/library-placeholder.svg",
     highlights: [
       "Reading Room Access [Sample]",
       "Subject Textbooks & Reference Section [Sample]",
@@ -304,7 +304,7 @@ export const FALLBACK_FACILITIES: Facility[] = [
     description:
       "Placeholder description for the computer lab. Update verified workstation count and software environment in the Admin Panel.",
     description_gu: "કોમ્પ્યુટર લેબોરેટરીની નમૂનારૂપ માહિતી.",
-    image_url: "/images/facility-lab.jpg",
+    image_url: "/images/lab-placeholder.svg",
     highlights: [
       "Practical Computing Sessions [Sample]",
       "Academic Internet Access [Sample]",
@@ -328,7 +328,7 @@ export const FALLBACK_FACILITIES: Facility[] = [
     description:
       "Placeholder description for classrooms and seminar facilities. Only publish verified specifications via Admin Panel.",
     description_gu: "વર્ગખંડો અંગેની નમૂનારૂપ માહિતી.",
-    image_url: "/images/campus-hero.jpg",
+    image_url: "/images/campus-placeholder.svg",
     highlights: [
       "Spacious Lecture Rooms [Sample]",
       "Audio-Visual Teaching Support [Sample]",
@@ -435,7 +435,7 @@ export const FALLBACK_EVENTS: CollegeEvent[] = [
     venue_gu: "કોલેજ સેમિનાર હોલ [નમૂનારૂપ]",
     event_date: "2027-01-15T10:00:00.000Z",
     end_date: null,
-    cover_image_url: "/images/campus-hero.jpg",
+    cover_image_url: "/images/campus-placeholder.svg",
     gallery_images: [],
     is_featured: true,
     status: "published",
@@ -460,7 +460,7 @@ export const FALLBACK_EVENTS: CollegeEvent[] = [
     venue_gu: "મુખ્ય કેમ્પસ પ્રાંગણ [નમૂનારૂપ]",
     event_date: "2026-01-12T09:30:00.000Z",
     end_date: null,
-    cover_image_url: "/images/campus-hero.jpg",
+    cover_image_url: "/images/campus-placeholder.svg",
     gallery_images: [],
     is_featured: true,
     status: "published",
@@ -480,7 +480,7 @@ export const FALLBACK_GALLERY: GalleryItem[] = [
     caption:
       "Placeholder campus architecture visual — upload real campus photographs via Admin Gallery.",
     caption_gu: "નમૂનારૂપ કેમ્પસ ફોટો — એડમિન પેનલથી અસલ ફોટા અપલોડ કરો.",
-    image_url: "/images/campus-hero.jpg",
+    image_url: "/images/campus-placeholder.svg",
     event_id: null,
     is_featured: true,
     display_order: 1,
@@ -497,7 +497,7 @@ export const FALLBACK_GALLERY: GalleryItem[] = [
     caption:
       "Placeholder library visual — replace with verified campus library photography.",
     caption_gu: "નમૂનારૂપ પુસ્તકાલય ફોટો.",
-    image_url: "/images/facility-library.jpg",
+    image_url: "/images/library-placeholder.svg",
     event_id: null,
     is_featured: true,
     display_order: 2,
@@ -514,7 +514,7 @@ export const FALLBACK_GALLERY: GalleryItem[] = [
     caption:
       "Placeholder computer lab visual — replace with verified laboratory photography.",
     caption_gu: "નમૂનારૂપ કોમ્પ્યુટર લેબ ફોટો.",
-    image_url: "/images/facility-lab.jpg",
+    image_url: "/images/lab-placeholder.svg",
     event_id: null,
     is_featured: true,
     display_order: 3,

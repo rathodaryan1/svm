@@ -124,6 +124,12 @@ export async function POST(request: Request) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    if (err instanceof Error && err.message === "PASSWORD_CHANGE_REQUIRED") {
+      return NextResponse.json(
+        { error: "Initial password change required." },
+        { status: 403 }
+      );
+    }
     if (err instanceof Error && err.message === "FORBIDDEN") {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }

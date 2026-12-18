@@ -61,6 +61,7 @@ export async function POST(request: Request) {
         role_id: parsed.data.role_id,
         designation: parsed.data.designation || null,
         is_active: true,
+        must_change_password: true,
       })
       .select("*, role:roles(id, name, display_name)")
       .single();
@@ -87,6 +88,12 @@ export async function POST(request: Request) {
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (err instanceof Error && err.message === "PASSWORD_CHANGE_REQUIRED") {
+      return NextResponse.json(
+        { error: "Initial password change required." },
+        { status: 403 }
+      );
     }
     if (err instanceof Error && err.message === "FORBIDDEN") {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });

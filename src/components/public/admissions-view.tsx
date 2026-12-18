@@ -30,47 +30,47 @@ export function AdmissionsView({
   );
 
   return (
-    <div>
+    <div className="bg-[#F6F4ED]">
       <PageHeader
+        eyebrow={settings.current_academic_year || "2026-27"}
         title={t.admissions.title}
         subtitle={t.admissions.subtitle}
         homeLabel={t.nav.home}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
-        {/* Important Disclaimer */}
-        <Alert className="border-[#C5A15A]/50 bg-[#C5A15A]/10 text-[#142B4A]">
-          <Info className="size-4 text-[#A9853E]" />
-          <AlertTitle className="font-serif font-bold">
+        <Alert className="border-[#C69B5B]/55 bg-[#E7EDE7] text-[#12372A]">
+          <Info className="size-4 text-[#12372A]" />
+          <AlertTitle className="font-heading font-bold">
             {t.admissions.disclaimerTitle}
           </AlertTitle>
-          <AlertDescription className="text-sm text-[#202B38]/90">
+          <AlertDescription className="text-sm text-[#252A26]/90">
             {t.admissions.disclaimerBody}
           </AlertDescription>
         </Alert>
 
-        {/* Admission Procedure */}
+        {/* 4-Step Procedure Timeline */}
         <section className="space-y-6">
           <div>
-            <h2 className="font-serif text-2xl font-bold text-[#142B4A]">
+            <h2 className="font-heading text-2xl font-bold text-[#12372A]">
               {t.admissions.procedureHeading}
             </h2>
-            <div className="h-0.5 w-12 bg-[#C5A15A] mt-2" />
+            <div className="h-0.5 w-12 bg-[#C69B5B] mt-2" />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {t.admissions.procedureSteps.map((item) => (
               <div
                 key={item.step}
-                className="rounded-lg border border-slate-200 bg-[#F7F8FA] p-5 space-y-2"
+                className="rounded-xl border border-[#DFE4DD] bg-white p-6 space-y-2.5 shadow-2xs"
               >
-                <span className="inline-block font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#142B4A] text-[#D6B87A]">
+                <span className="inline-block font-mono text-xs font-bold px-2.5 py-0.5 rounded-sm bg-[#12372A] text-[#C69B5B]">
                   {item.step}
                 </span>
-                <h3 className="font-serif text-base font-bold text-[#142B4A]">
+                <h3 className="font-heading text-base font-bold text-[#12372A]">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#70766F] leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -81,35 +81,35 @@ export function AdmissionsView({
         {/* Eligibility, Documents & Dates */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
-              <h2 className="font-serif text-xl font-bold text-[#142B4A] flex items-center gap-2">
-                <FileCheck2 className="size-5 text-[#A9853E]" />
+            <div className="rounded-xl border border-[#DFE4DD] bg-white p-6 sm:p-7 space-y-4">
+              <h2 className="font-heading text-xl font-bold text-[#12372A] flex items-center gap-2">
+                <FileCheck2 className="size-5 text-[#C69B5B]" />
                 {t.admissions.documentsHeading}
               </h2>
               <ul className="space-y-2.5">
                 {t.admissions.documentsList.map((doc, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2.5 text-sm text-slate-700"
+                    className="flex items-start gap-2.5 text-sm text-[#252A26]"
                   >
-                    <CheckCircle2 className="size-4 text-[#A9853E] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="size-4 text-[#12372A] shrink-0 mt-0.5" />
                     <span>{doc}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
-              <h2 className="font-serif text-xl font-bold text-[#142B4A]">
+            <div className="rounded-xl border border-[#DFE4DD] bg-white p-6 sm:p-7 space-y-4">
+              <h2 className="font-heading text-xl font-bold text-[#12372A]">
                 {t.common.eligibility} — {t.academics.coursesHeading}
               </h2>
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-[#DFE4DD]">
                 {courses.map((c) => (
-                  <div key={c.id} className="py-3 first:pt-0 last:pb-0">
-                    <p className="font-semibold text-sm text-[#142B4A]">
+                  <div key={c.id} className="py-3.5 first:pt-0 last:pb-0">
+                    <p className="font-semibold text-sm text-[#12372A]">
                       {pickLocalized(locale, c.title, c.title_gu)}
                     </p>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                    <p className="text-xs sm:text-sm text-[#70766F] mt-1">
                       {pickLocalized(locale, c.eligibility, c.eligibility_gu)}
                     </p>
                   </div>
@@ -118,34 +118,34 @@ export function AdmissionsView({
             </div>
           </div>
 
-          <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-lg border border-slate-200 bg-[#F7F8FA] p-6 space-y-4">
-              <h2 className="font-serif text-xl font-bold text-[#142B4A] flex items-center gap-2">
-                <Calendar className="size-5 text-[#A9853E]" />
+          <div className="lg:col-span-5">
+            <div className="rounded-xl border border-[#C69B5B]/35 bg-[#12372A] text-[#F6F4ED] p-6 sm:p-7 space-y-4">
+              <h2 className="font-heading text-xl font-bold text-[#F6F4ED] flex items-center gap-2">
+                <Calendar className="size-5 text-[#C69B5B]" />
                 {t.admissions.datesHeading}
               </h2>
               <div className="space-y-3">
                 {admissionDates.length === 0 ? (
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-[#E7EDE7]">
                     {t.common.placeholderNotice}
                   </p>
                 ) : (
                   admissionDates.map((entry) => (
                     <div
                       key={entry.id}
-                      className="rounded-md border border-slate-200 bg-white p-3.5"
+                      className="rounded-lg border border-[#C69B5B]/25 bg-[#0D2920] p-4"
                     >
-                      <p className="text-xs font-mono font-semibold text-[#A9853E]">
+                      <p className="text-xs font-mono font-semibold text-[#C69B5B]">
                         {entry.start_date}
                         {entry.end_date && entry.end_date !== entry.start_date
                           ? ` – ${entry.end_date}`
                           : ""}
                       </p>
-                      <p className="font-semibold text-sm text-[#142B4A] mt-0.5">
+                      <p className="font-semibold text-sm text-[#F6F4ED] mt-1">
                         {pickLocalized(locale, entry.title, entry.title_gu)}
                       </p>
                       {entry.description && (
-                        <p className="text-xs text-slate-600 mt-1">
+                        <p className="text-xs text-[#E7EDE7]/80 mt-1">
                           {pickLocalized(
                             locale,
                             entry.description,
@@ -164,13 +164,13 @@ export function AdmissionsView({
         {/* Online Admission Enquiry Form */}
         <section
           id="enquiry-form"
-          className="rounded-lg border border-slate-200 bg-white p-6 sm:p-10 shadow-xs space-y-6"
+          className="rounded-xl border border-[#DFE4DD] bg-white p-6 sm:p-10 shadow-2xs space-y-6"
         >
           <div className="max-w-2xl space-y-1.5">
-            <h2 className="font-serif text-2xl font-bold text-[#142B4A]">
+            <h2 className="font-heading text-2xl font-bold text-[#12372A]">
               {t.admissions.formHeading}
             </h2>
-            <p className="text-sm text-slate-600">{t.admissions.formSub}</p>
+            <p className="text-sm text-[#70766F]">{t.admissions.formSub}</p>
           </div>
           <AdmissionEnquiryForm
             courses={courses}

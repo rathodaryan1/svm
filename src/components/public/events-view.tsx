@@ -47,11 +47,11 @@ export function EventsView({
       key={ev.id}
       type="button"
       onClick={() => setActiveEvent(ev)}
-      className="text-left rounded-lg border border-slate-200 bg-white overflow-hidden shadow-xs hover:border-[#142B4A]/45 transition-colors flex flex-col cursor-pointer"
+      className="text-left rounded-xl border border-[#DFE4DD] bg-white overflow-hidden hover:border-[#12372A]/45 transition-colors flex flex-col cursor-pointer"
     >
-      <div className="relative h-48 w-full bg-[#F7F8FA]">
+      <div className="relative h-48 w-full bg-[#E7EDE7]">
         <Image
-          src={ev.cover_image_url || "/images/campus-hero.jpg"}
+          src={ev.cover_image_url || "/images/campus-placeholder.svg"}
           alt={pickLocalized(locale, ev.title, ev.title_gu)}
           fill
           className="object-cover"
@@ -63,30 +63,30 @@ export function EventsView({
           <Badge
             className={
               isUpcoming
-                ? "bg-[#142B4A] text-white text-[10px] uppercase"
-                : "bg-slate-200 text-slate-700 text-[10px] uppercase"
+                ? "bg-[#12372A] text-white text-[10px] uppercase"
+                : "bg-[#E7EDE7] text-[#12372A] text-[10px] uppercase"
             }
           >
             {isUpcoming ? t.common.upcoming : t.common.past}
           </Badge>
-          <span className="text-[11px] uppercase tracking-wider text-[#A9853E] font-semibold">
+          <span className="text-[11px] uppercase tracking-wider text-[#C69B5B] font-bold">
             {ev.category}
           </span>
         </div>
 
-        <h3 className="font-serif text-lg font-bold text-[#142B4A]">
+        <h3 className="font-heading text-lg font-bold text-[#12372A]">
           {pickLocalized(locale, ev.title, ev.title_gu)}
         </h3>
 
         {ev.summary && (
-          <p className="text-sm text-slate-600 line-clamp-2">
+          <p className="text-sm text-[#70766F] line-clamp-2">
             {pickLocalized(locale, ev.summary, ev.summary_gu)}
           </p>
         )}
 
-        <div className="pt-2 border-t border-slate-100 space-y-1 text-xs text-slate-500">
+        <div className="pt-2 border-t border-[#DFE4DD] space-y-1 text-xs text-[#70766F]">
           <p className="flex items-center gap-1.5">
-            <Calendar className="size-3.5 text-[#A9853E]" />
+            <Calendar className="size-3.5 text-[#C69B5B]" />
             {new Date(ev.event_date).toLocaleDateString("en-IN", {
               day: "2-digit",
               month: "short",
@@ -95,7 +95,7 @@ export function EventsView({
           </p>
           {ev.venue && (
             <p className="flex items-center gap-1.5">
-              <MapPin className="size-3.5 text-[#A9853E]" />
+              <MapPin className="size-3.5 text-[#C69B5B]" />
               {pickLocalized(locale, ev.venue, ev.venue_gu)}
             </p>
           )}
@@ -105,8 +105,9 @@ export function EventsView({
   );
 
   return (
-    <div>
+    <div className="bg-[#F6F4ED]">
       <PageHeader
+        eyebrow={t.home.eventsEyebrow}
         title={t.events.title}
         subtitle={t.events.subtitle}
         homeLabel={t.nav.home}
@@ -115,13 +116,13 @@ export function EventsView({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
         <section className="space-y-6">
           <div>
-            <h2 className="font-serif text-2xl font-bold text-[#142B4A]">
+            <h2 className="font-heading text-2xl font-bold text-[#12372A]">
               {t.events.upcomingHeading}
             </h2>
-            <div className="h-0.5 w-12 bg-[#C5A15A] mt-2" />
+            <div className="h-0.5 w-12 bg-[#C69B5B] mt-2" />
           </div>
           {upcoming.length === 0 ? (
-            <div className="rounded-lg border border-slate-200 p-8 text-sm text-slate-500">
+            <div className="rounded-xl border border-[#DFE4DD] bg-white p-8 text-sm text-[#70766F]">
               {t.common.noRecords}
             </div>
           ) : (
@@ -133,13 +134,13 @@ export function EventsView({
 
         <section className="space-y-6">
           <div>
-            <h2 className="font-serif text-2xl font-bold text-[#142B4A]">
+            <h2 className="font-heading text-2xl font-bold text-[#12372A]">
               {t.events.pastHeading}
             </h2>
-            <div className="h-0.5 w-12 bg-[#C5A15A] mt-2" />
+            <div className="h-0.5 w-12 bg-[#C69B5B] mt-2" />
           </div>
           {past.length === 0 ? (
-            <div className="rounded-lg border border-slate-200 p-8 text-sm text-slate-500">
+            <div className="rounded-xl border border-[#DFE4DD] bg-white p-8 text-sm text-[#70766F]">
               {t.common.noRecords}
             </div>
           ) : (
@@ -158,14 +159,17 @@ export function EventsView({
           {activeEvent && (
             <>
               <DialogHeader>
-                <DialogTitle className="font-serif text-xl text-[#142B4A]">
+                <DialogTitle className="font-heading text-xl text-[#12372A]">
                   {pickLocalized(locale, activeEvent.title, activeEvent.title_gu)}
                 </DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
-                <div className="relative h-56 w-full rounded-md overflow-hidden bg-[#F7F8FA]">
+                <div className="relative h-56 w-full rounded-md overflow-hidden bg-[#E7EDE7]">
                   <Image
-                    src={activeEvent.cover_image_url || "/images/campus-hero.jpg"}
+                    src={
+                      activeEvent.cover_image_url ||
+                      "/images/campus-placeholder.svg"
+                    }
                     alt={activeEvent.title}
                     fill
                     className="object-cover"
@@ -173,9 +177,9 @@ export function EventsView({
                   />
                 </div>
 
-                <div className="flex flex-wrap gap-4 text-xs text-slate-600">
+                <div className="flex flex-wrap gap-4 text-xs text-[#70766F]">
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="size-3.5 text-[#A9853E]" />
+                    <Calendar className="size-3.5 text-[#C69B5B]" />
                     <strong>{t.events.date}:</strong>{" "}
                     {new Date(activeEvent.event_date).toLocaleDateString(
                       "en-IN",
@@ -184,7 +188,7 @@ export function EventsView({
                   </span>
                   {activeEvent.venue && (
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="size-3.5 text-[#A9853E]" />
+                      <MapPin className="size-3.5 text-[#C69B5B]" />
                       <strong>{t.events.venue}:</strong>{" "}
                       {pickLocalized(
                         locale,
@@ -195,7 +199,7 @@ export function EventsView({
                   )}
                 </div>
 
-                <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                <p className="text-sm text-[#252A26] leading-relaxed whitespace-pre-line">
                   {pickLocalized(
                     locale,
                     activeEvent.description || activeEvent.summary,

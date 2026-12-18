@@ -71,11 +71,11 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-6 space-y-4">
+      <div className="rounded-lg border border-[#12372A]/25 bg-[#E7EDE7] p-6 space-y-4">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="size-6 text-emerald-700 shrink-0 mt-0.5" />
+          <CheckCircle2 className="size-6 text-[#12372A] shrink-0 mt-0.5" />
           <div>
-            <h3 className="font-serif text-lg font-bold text-[#142B4A]">
+            <h3 className="font-heading text-lg font-bold text-[#12372A]">
               {locale === "gu" ? "સંદેશ પ્રાપ્ત થયો છે" : "Message Received"}
             </h3>
             <p className="text-sm text-slate-700 mt-1">
@@ -197,7 +197,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="bg-[#142B4A] hover:bg-[#1C3B66] text-white h-10 px-6"
+        className="bg-[#12372A] hover:bg-[#0D2920] text-[#F6F4ED] h-10 px-6"
       >
         {isSubmitting ? (
           <>
@@ -206,7 +206,7 @@ export function ContactForm() {
           </>
         ) : (
           <>
-            <Send className="size-4 mr-2 text-[#C5A15A]" />
+            <Send className="size-4 mr-2 text-[#C69B5B]" />
             {locale === "gu" ? "સંદેશ મોકલો" : "Send Message"}
           </>
         )}

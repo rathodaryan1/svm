@@ -15,7 +15,7 @@ export default async function PublicLayout({
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#202B38]">
+    <div className="min-h-screen flex flex-col bg-[#F6F4ED] text-[#252A26]">
       <EducationalOrganizationSchema
         settings={settings}
         socialLinks={socialLinks}
